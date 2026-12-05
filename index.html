@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوصلة الإنسان | التقييم السلوكي وتطوير القيادات والفرق</title>
+<meta name="description" content="بوصلة الإنسان: حلول استشارية متخصصة في التقييم السلوكي (مقياس بيركمان) والتطوير المهني والقيادي، تساعد الجهات على فهم قدرات قياداتها وفرقها وتحديد أولويات التطوير.">
+<meta name="theme-color" content="#16272B">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="بوصلة الإنسان | نفهم الإنسان.. لنطوّر القيادة.">
+<meta property="og:description" content="حلول استشارية في التقييم السلوكي والتطوير المهني والقيادي للأفراد والجهات.">
+<meta property="og:image" content="/a/og.jpg">
+<link rel="icon" href="/a/favicon.png">
+<link rel="preload" as="image" href="a/hero-mark.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap">
+<style>
+/*
+VOICE: هادئ، واثق، استشاري راقٍ — مستوى مكاتب الاستشارات الكبرى
+IDEA: البوصلة؛ كل قسم "اتجاه" على قرص بوصلة، والإبرة تقود الزائر
+PICTURE: علامة البوصلة الزجاجية ثلاثية الأبعاد من البروشور فوق قرص درجات يدور
+COLOUR and TYPE: كريمي #F8F8F2 + تيل عميق #1D3B42 + نحاسي #B57A4A ، عناوين نسخ + نص IBM Plex Arabic
+LAYOUT: مقاطع كاملة العرض تتناوب بين الكريمي والتيل الداكن، محتوى حتى 1240px
+*/
+:root{
+  --cream:#F8F8F2; --cream2:#F1EFE6; --paper:#FFFFFF;
+  --ink:#1D3B42; --ink2:#16272B; --ink3:#0F1D20;
+  --teal:#1F5F5A; --glass:#2E7D74;
+  --copper:#B57A4A; --copper2:#D4A276; --copperDeep:#8E5A31;
+  --muted:#5D6F72; --line:rgba(29,59,66,.12);
+  --r:22px; --ease:cubic-bezier(.2,.7,.1,1);
+  --serif:"Thmanyah Serif Display","Noto Naskh Arabic",serif;
+  --sans:"Thmanyah Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,50px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,9vw,130px) 0;position:relative}
+.dark{background:var(--ink2);color:#EDEBE3}
+.dark .muted{color:#A9B7B6}
+.muted{color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--copper);font-weight:600;font-size:15px;margin-bottom:18px}
+.kicker::before{content:"";width:9px;height:14px;background:var(--copper);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+.cu{color:var(--copper)}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
+
+/* buttons */
+.btn{--b:var(--ink);position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:999px;font:600 16px/1 var(--sans);cursor:pointer;border:1.5px solid var(--b);transition:transform .4s var(--ease),background .3s,color .3s,box-shadow .4s;overflow:hidden;isolation:isolate;min-height:52px}
+.btn .ar{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover .ar{transform:translateX(-5px)}
+.btn-p{background:var(--copper);border-color:var(--copper);color:#fff;box-shadow:0 10px 30px -10px rgba(181,122,74,.7)}
+.btn-p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);transition:transform .9s var(--ease);z-index:-1}
+.btn-p:hover::after{transform:translateX(-120%)}
+.btn-p:hover{background:var(--copperDeep);border-color:var(--copperDeep)}
+.btn-g{background:transparent;color:var(--ink)}
+.btn-g:hover{background:var(--ink);color:var(--cream)}
+.dark .btn-g{--b:rgba(237,235,227,.4);color:#EDEBE3}
+.dark .btn-g:hover{background:#EDEBE3;color:var(--ink2)}
+:focus-visible{outline:3px solid var(--copper2);outline-offset:3px;border-radius:8px}
+
+$('#cy').textContent=new Date().getFullYear();
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--ink2);display:grid;place-items:center;transition:clip-path 1.1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
+#pre.go{clip-path:inset(0 0 100% 0)}
+#pre svg{width:120px;height:120px}
+#pre .ndl{transform-origin:60px 60px;animation:seek 1.5s var(--ease) forwards}
+@keyframes seek{0%{transform:rotate(-200deg)}55%{transform:rotate(25deg)}75%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+
+/* progress + cursor */
+#prog{position:fixed;top:0;right:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--copper2),var(--copper));z-index:60}
+#cur{position:fixed;width:38px;height:38px;border:1.5px solid var(--copper);border-radius:50%;pointer-events:none;z-index:90;left:0;top:0;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,opacity .3s;opacity:0;mix-blend-mode:multiply}
+#cur.on{opacity:1}#cur.big{width:74px;height:74px;background:rgba(181,122,74,.12)}
+@media (hover:none){#cur{display:none}}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:18px 0}
+header.s{background:rgba(248,248,242,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line);padding:10px 0}
+.nav{display:flex;align-items:center;gap:28px}
+.logo img{height:46px;width:auto;transition:height .4s}
+header.s .logo img{height:40px}
+.links{display:flex;gap:4px;margin-inline-start:auto;list-style:none;padding:0;margin-block:0}
+.links a{display:block;padding:8px 13px;border-radius:999px;font-size:15px;font-weight:500;position:relative;transition:color .3s}
+.links a::after{content:"";position:absolute;bottom:3px;right:50%;width:5px;height:5px;border-radius:50%;background:var(--copper);transform:translateX(50%) scale(0);transition:transform .4s var(--ease)}
+.links a:hover,.links a.act{color:var(--copper)}
+.links a.act::after{transform:translateX(50%) scale(1)}
+.nav .btn{padding:12px 22px;min-height:46px;font-size:15px}
+.burger{display:none;margin-inline-start:auto;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:transform .4s}
+@media(max-width:1100px){.links{display:none}.burger{display:grid}.nav .btn{display:none}}
+.drawer{position:fixed;inset:0;background:var(--ink2);z-index:49;color:#EDEBE3;display:flex;flex-direction:column;justify-content:center;padding:90px 10vw 40px;clip-path:circle(0 at 10% 40px);transition:clip-path .8s var(--ease)}
+.drawer.open{clip-path:circle(150% at 10% 40px)}
+.drawer a{font:700 30px/1.9 var(--serif)}
+.drawer .btn{margin-top:22px;align-self:flex-start}
+
+/* hero */
+.hero{min-height:100svh;padding:130px 0 70px;display:flex;align-items:center;overflow:hidden;background:
+ radial-gradient(60% 70% at 15% 45%,rgba(46,125,116,.13),transparent 70%),
+ radial-gradient(40% 40% at 90% 10%,rgba(181,122,74,.10),transparent 70%),var(--cream)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,86px);line-height:1.32;margin-bottom:22px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.14em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.ready .hero h1 .ln>span{transform:none}
+.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.15s}
+.kash{position:relative;white-space:nowrap}
+.kash svg{position:absolute;right:0;left:0;bottom:.02em;width:100%;height:.2em;overflow:visible}
+.kash path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s var(--ease) .9s}
+.ready .kash path{stroke-dashoffset:0}
+.hero .lead{opacity:0;transform:translateY(20px);transition:1s var(--ease) .5s}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;transform:translateY(20px);transition:1s var(--ease) .7s}
+.ready .hero .lead,.ready .hero .ctas{opacity:1;transform:none}
+.trust{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap;opacity:0;transition:1s .9s}
+.ready .trust{opacity:1}
+.trust div{border-inline-start:2px solid var(--copper);padding-inline-start:14px;line-height:1.4}
+.trust b{display:block;font:700 26px/1.2 var(--serif)}
+.trust small{color:var(--muted);font-size:14px}
+.stage{position:relative;aspect-ratio:1;max-width:620px;width:100%;margin-inline:auto}
+.dial{position:absolute;inset:0;animation:spin 140s linear infinite}
+.dial2{position:absolute;inset:9%;animation:spin 90s linear infinite reverse;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mark{position:absolute;inset:14% 16% 12%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(15,29,32,.28));opacity:0;transform:scale(.85) translateY(30px);transition:1.6s var(--ease) .2s}
+.ready .mark img{opacity:1;transform:none}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--copper2) 45%,var(--copperDeep));box-shadow:0 8px 20px rgba(142,90,49,.35)}
+.orb.o1{width:18px;height:18px;top:12%;left:14%;animation:float 7s ease-in-out infinite}
+.orb.o2{width:11px;height:11px;bottom:16%;right:8%;animation:float 9s ease-in-out infinite reverse}
+.orb.o3{width:26px;height:26px;bottom:7%;left:26%;background:radial-gradient(circle at 35% 30%,#bfe5df,var(--glass) 50%,var(--ink));animation:float 11s ease-in-out infinite}
+@keyframes float{50%{transform:translate(10px,-18px)}}
+.chip{position:absolute;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(15,29,32,.3);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center;animation:float 8s ease-in-out infinite}
+.chip i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--copper2);font-style:normal;font-weight:700}
+.chip.c1{top:22%;right:-2%}.chip.c2{bottom:20%;left:-4%;animation-delay:-3s}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.scrollcue span{width:24px;height:38px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+.scrollcue span::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--copper);animation:cue 2s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* stats */
+.stats{background:var(--ink2);color:#EDEBE3;overflow:hidden}
+.sgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;align-items:center}
+.stat{display:flex;align-items:center;gap:22px}
+.gauge{width:120px;height:120px;flex:none;position:relative}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .arc{stroke-dasharray:339;stroke-dashoffset:339;transition:stroke-dashoffset 2.2s var(--ease)}
+.in .gauge .arc{stroke-dashoffset:var(--o)}
+.num{font:700 clamp(44px,5vw,64px)/1 var(--serif);color:var(--copper2)}
+.stat p{margin:6px 0 0;color:#C9D3D1}
+.stats h2{font-size:clamp(26px,3vw,38px)}
+.ghost{position:absolute;left:-6%;top:50%;transform:translateY(-50%);width:420px;opacity:.06;pointer-events:none}
+
+/* about */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.vm{display:grid;gap:14px;margin-top:30px}
+.vm article{background:var(--paper);border-radius:var(--r);padding:22px 24px;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;transition:transform .5s var(--ease),box-shadow .5s}
+.vm article:hover{transform:translateX(-6px);box-shadow:0 24px 50px -30px rgba(15,29,32,.35)}
+.vm .ic{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:var(--cream2);display:grid;place-items:center;color:var(--copper)}
+.vm h3{font-size:20px}.vm p{margin:0;color:var(--muted);font-size:16px}
+.quote{margin-top:24px;padding:26px 28px;border-radius:var(--r);background:var(--ink);color:#EDEBE3;font:600 22px/1.6 var(--serif);position:relative;overflow:hidden}
+.quote::before{content:"”";position:absolute;left:18px;top:-20px;font-size:130px;color:var(--copper);opacity:.35}
+.aimg{position:relative}
+.aimg .bg{position:absolute;inset:8% 4% 0;border-radius:50% 50% 28px 28px;background:linear-gradient(180deg,var(--cream2),#E6E2D4)}
+.aimg img{position:relative;width:88%;margin-inline:auto}
+
+/* solutions */
+.sol-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:50px}
+.bk{background:linear-gradient(135deg,var(--ink),var(--teal));color:#EDEBE3;border-radius:28px;padding:34px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden}
+.bk img{width:150px}
+.bk::after{content:"";position:absolute;inset:auto -60px -120px auto;width:300px;height:300px;border-radius:50%;border:1px solid rgba(212,162,118,.3);box-shadow:0 0 0 40px rgba(212,162,118,.05),0 0 0 80px rgba(212,162,118,.03)}
+.bk h3{font-size:26px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;position:relative;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;overflow:hidden}
+.card:hover{box-shadow:0 30px 60px -30px rgba(15,29,32,.35)}
+.card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(212,162,118,.18),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover .glare{opacity:1}
+.card img{height:120px;width:auto;margin:-6px auto 14px;mix-blend-mode:multiply;transition:transform .6s var(--ease)}
+.card:hover img{transform:translateY(-8px) scale(1.05)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px;margin:0}
+.when{margin-top:50px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;background:var(--cream2);border-radius:28px;padding:clamp(26px,4vw,48px)}
+.when ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.when li{background:var(--paper);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.6;transition:transform .4s var(--ease)}
+.when li:hover{transform:translateY(-3px)}
+.when li svg{flex:none;margin-top:3px}
+
+/* method */
+.method{background:var(--ink2);color:#EDEBE3;overflow:hidden}
+.track{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.rail{position:absolute;top:34px;right:6%;left:6%;height:2px;background:rgba(237,235,227,.12)}
+.rail i{position:absolute;inset:0;background:linear-gradient(270deg,var(--copper2),var(--copper));transform-origin:right;transform:scaleX(var(--p,0))}
+.rail b{position:absolute;top:-9px;right:calc(var(--p,0)*100%);width:20px;height:20px;margin-right:-10px;transition:none}
+.step{position:relative;text-align:center;padding-top:0}
+.step .dot{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font:700 22px var(--serif);background:var(--ink2);border:1.5px solid rgba(237,235,227,.2);transition:all .6s var(--ease);position:relative;z-index:1}
+.step.on .dot{background:var(--copper);border-color:var(--copper);color:#fff;box-shadow:0 0 0 8px rgba(181,122,74,.15)}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:#A9B7B6;font-size:15px;margin:0}
+.deliver{margin-top:80px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:rgba(237,235,227,.05);border:1px solid rgba(237,235,227,.1);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.deliver img{width:200px}
+.deliver ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.deliver li{display:flex;gap:10px;align-items:baseline;color:#D7DEDC}
+.deliver li::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--copper2);transform:translateY(-3px)}
+
+/* birkman */
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.wheel{position:relative;max-width:520px;width:100%;aspect-ratio:1;margin-inline:auto}
+.wheel svg{width:100%;height:100%;overflow:visible}
+.q{cursor:pointer;transition:transform .5s var(--ease),filter .4s}
+.q path{transition:fill .4s}
+.q:hover,.q.sel{transform:scale(1.04)}
+.q.sel path.f{fill:var(--copper)}
+.q text{font:600 17px var(--sans);fill:#fff;pointer-events:none}
+.wheel .needle{transform-origin:260px 260px;transition:transform 1.1s cubic-bezier(.34,1.56,.64,1)}
+.qpanel{min-height:220px}
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.qtabs button{font:500 15px var(--sans);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;transition:.3s;min-height:44px}
+.qtabs button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qbox{background:var(--paper);border-radius:var(--r);padding:26px;border:1px solid var(--line);min-height:130px}
+.qbox h3{color:var(--copper);margin-bottom:6px}
+.qbox p{margin:0;font-size:18px}
+.qbox.sw{animation:sw .6s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(12px)}}
+.why{margin-top:22px;padding:20px 22px;border-inline-start:3px solid var(--copper);background:rgba(181,122,74,.07);border-radius:0 14px 14px 0;font-size:16px}
+
+/* khaled */
+.khaled{background:var(--ink2);color:#EDEBE3;overflow:hidden}
+.kgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:200px 200px 28px 28px;background:linear-gradient(170deg,#24464D,#0F1D20);overflow:hidden;border:1px solid rgba(212,162,118,.25)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.portrait.in img{transform:scale(1)}
+.portrait::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,rgba(15,29,32,.75))}
+.portrait .badge{position:absolute;z-index:2;bottom:26px;right:26px;background:rgba(248,248,242,.92);backdrop-filter:blur(10px);color:var(--ink);border-radius:16px;padding:10px 16px;font-size:13px;line-height:1.3;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.portrait .badge b{display:block;font:700 24px var(--serif);color:var(--copper)}
+.portrait .ph{position:absolute;top:22px;right:50%;transform:translateX(50%);font-size:13px;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:999px;color:#D7DEDC;white-space:nowrap}
+.portrait::after{content:"";position:absolute;z-index:2;inset:14px;border-radius:190px 190px 20px 20px;border:1px solid rgba(212,162,118,.35);pointer-events:none}
+.kname{font:700 clamp(34px,4vw,52px)/1.2 var(--serif);color:var(--copper2);margin:6px 0 10px}
+.role{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.role span{font-size:14px;border:1px solid rgba(237,235,227,.2);border-radius:999px;padding:6px 14px;color:#D7DEDC}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0}
+.cred{background:rgba(237,235,227,.05);border:1px solid rgba(237,235,227,.1);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.5;transition:.4s var(--ease)}
+.cred:hover{background:rgba(212,162,118,.12);border-color:rgba(212,162,118,.4);transform:translateY(-4px)}
+.cred i{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--copper);color:#fff;font-style:normal}
+.li{display:inline-flex;gap:10px;align-items:center}
+
+/* workshops */
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:50px}
+.wc{border-radius:26px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s;display:flex;flex-direction:column}
+.wc:hover{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(15,29,32,.45)}
+.wc .ph{aspect-ratio:16/11;overflow:hidden;position:relative}
+.wc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.wc:hover .ph img{transform:scale(1.08)}
+.wc .ph span{position:absolute;bottom:14px;right:14px;background:rgba(248,248,242,.92);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.wc .bd{padding:24px}
+.wc h3{margin-bottom:8px}
+.wc p{color:var(--muted);font-size:15.5px;margin:0}
+.wfoot{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--cream2);border-radius:20px;padding:20px 26px}
+.soon{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+.soon i{width:10px;height:10px;border-radius:50%;background:var(--copper);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(181,122,74,.6)}100%{box-shadow:0 0 0 14px rgba(181,122,74,0)}}
+
+/* individuals */
+.ind{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.lists>div{background:var(--paper);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.lists h3{font-size:19px;margin-bottom:10px;color:var(--copper)}
+.lists ul{margin:0;padding:0 18px 0 0;font-size:15.5px;line-height:1.9;color:var(--muted)}
+.journey{position:relative;display:grid;gap:18px}
+.journey::before{content:"";position:absolute;right:31px;top:40px;bottom:40px;width:2px;background:repeating-linear-gradient(180deg,var(--copper) 0 8px,transparent 8px 16px)}
+.jn{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;background:var(--paper);border-radius:24px;padding:22px;border:1px solid var(--line);position:relative;transition:transform .5s var(--ease),box-shadow .5s}
+.jn:hover{transform:translateX(-8px);box-shadow:0 30px 50px -35px rgba(15,29,32,.4)}
+.jn .n{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--copper2);display:grid;place-items:center;font:700 24px var(--serif)}
+.jn h3{font-size:21px}
+.tag{display:inline-flex;gap:6px;margin:6px 0 8px;flex-wrap:wrap}
+.tag span{font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--cream2);color:var(--ink)}
+.tag span.free{background:#E3F0EC;color:var(--teal)}
+.tag span.paid{background:#F5E8DC;color:var(--copperDeep)}
+.jn p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* partners */
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);margin-top:40px}
+.mt{display:flex;gap:18px;width:max-content;animation:mq 40s linear infinite}
+.marq:hover .mt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(50%)}}
+.pl{width:210px;height:96px;border-radius:18px;border:1.5px dashed rgba(29,59,66,.2);display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--paper);filter:grayscale(1);transition:.4s}
+.pl:hover{filter:none;border-color:var(--copper);color:var(--copper)}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.story{border-radius:var(--r);background:var(--paper);border:1px solid var(--line);padding:28px;position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.story::before{content:"”";font:700 80px/1 var(--serif);color:var(--copper);opacity:.25;position:absolute;top:10px;left:20px}
+.story .skel{display:grid;gap:10px}
+.story .skel i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cream2),#ECE8DC,var(--cream2));background-size:200% 100%;animation:sh 2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.story .who{display:flex;gap:12px;align-items:center;margin-top:22px;font-size:14px;color:var(--muted)}
+.story .who b{width:42px;height:42px;border-radius:50%;background:var(--cream2)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* faq */
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:start}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;text-align:start;background:none;border:0;font:600 19px/1.5 var(--sans);color:var(--ink);padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:44px}
+.fq button i{width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:.4s var(--ease)}
+.fq button i::before,.fq button i::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:.4s var(--ease)}
+.fq button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.fq.open button i{background:var(--copper);border-color:var(--copper);color:#fff;transform:rotate(180deg)}
+.fq.open button i::after{transform:translate(-50%,-50%) rotate(0)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}
+.fq .a>div{overflow:hidden}
+.fq .a p{color:var(--muted);padding-bottom:22px;margin:0}
+
+/* contact */
+.contact{background:var(--ink2);color:#EDEBE3;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:start}
+.chan{display:grid;gap:12px;margin-top:30px}
+.chan a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(237,235,227,.05);border:1px solid rgba(237,235,227,.1);transition:.4s var(--ease)}
+.chan a:hover{background:rgba(212,162,118,.12);transform:translateX(-6px)}
+.chan i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--copper);color:#fff;font-style:normal;flex:none}
+.chan small{display:block;color:#A9B7B6;font-size:13px}
+form{background:var(--cream);color:var(--ink);border-radius:30px;padding:clamp(24px,4vw,44px);position:relative;box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{position:relative;margin-bottom:14px}
+.fl input,.fl textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:24px 16px 10px;transition:border .3s,box-shadow .3s;resize:vertical}
+.fl textarea{min-height:120px}
+.fl label{position:absolute;right:16px;top:17px;color:var(--muted);font-size:16px;pointer-events:none;transition:.3s var(--ease)}
+.fl input:focus,.fl textarea:focus{outline:0;border-color:var(--copper);box-shadow:0 0 0 4px rgba(181,122,74,.12)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:7px;font-size:12.5px;color:var(--copper)}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;border:0;padding:0}
+.types legend{font-size:14px;color:var(--muted);margin-bottom:8px;padding:0}
+.types label{cursor:pointer}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:15px;transition:.3s;min-height:44px;line-height:22px}
+.types input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.types input:focus-visible+span{outline:3px solid var(--copper2);outline-offset:2px}
+.fbot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:6px}
+.fbot small{color:var(--muted);font-size:13px;max-width:36ch}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--cream2);border-radius:999px;padding:5px;margin-bottom:18px;isolation:isolate}
+.seg button{position:relative;z-index:1;border:0;background:none;font:600 15px var(--sans);color:var(--muted);padding:10px 6px;border-radius:999px;cursor:pointer;min-height:44px;transition:color .4s}
+.seg button[aria-selected=true]{color:#fff}
+.seg i{position:absolute;z-index:0;top:5px;bottom:5px;right:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--ink);transition:transform .55s var(--ease);box-shadow:0 8px 20px -10px rgba(15,29,32,.6)}
+[data-for]{transition:opacity .4s}
+[data-for].hide{display:none}
+#tlist label{animation:sw .5s var(--ease) backwards}
+.dark form .muted{color:var(--muted)}
+.dark form .btn-g{--b:var(--ink);color:var(--ink)}
+.dark form .btn-g:hover{background:var(--ink);color:var(--cream)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 14px;cursor:pointer;line-height:1.6}
+.consent input{width:20px;height:20px;accent-color:var(--copper);margin-top:2px;flex:none}
+.consent a{color:var(--copper);text-decoration:underline}
+.ferr{color:#B4432B;font-size:14px;margin:0 0 10px}
+.ferr a{color:inherit;text-decoration:underline}
+form button[type=submit][disabled]{opacity:.7;pointer-events:none}
+.ok{position:absolute;inset:0;border-radius:30px;background:var(--cream);display:grid;place-items:center;text-align:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .6s}
+form.sent .ok{opacity:1;pointer-events:auto}
+.ok svg .ck{stroke-dasharray:60;stroke-dashoffset:60}
+.ok svg .rg{stroke-dasharray:300;stroke-dashoffset:300}
+form.sent .ok svg .rg{transition:stroke-dashoffset 1s var(--ease) .2s;stroke-dashoffset:0}
+form.sent .ok svg .ck{transition:stroke-dashoffset .6s var(--ease) 1s;stroke-dashoffset:0}
+.ok h3{font-size:28px;margin:18px 0 8px}
+
+/* footer */
+footer{background:var(--ink3);color:#A9B7B6;padding:80px 0 30px;position:relative;overflow:hidden}
+.fgr{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer img.fl{height:56px;width:auto;margin-bottom:16px}
+footer h4{color:#EDEBE3;font:600 16px var(--sans);margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0;line-height:2.2}
+footer a:hover{color:var(--copper2)}
+.soc{display:flex;gap:10px}
+.soc a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,235,227,.15);display:grid;place-items:center;transition:.4s}
+.soc a:hover{background:var(--copper);border-color:var(--copper);color:#fff;transform:translateY(-4px)}
+.copy{border-top:1px solid rgba(237,235,227,.08);margin-top:50px;padding-top:24px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.big{position:absolute;left:-4%;bottom:-18%;width:46%;opacity:.05;pointer-events:none}
+
+/* floating */
+.wa{position:fixed;left:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1F5F5A;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(15,29,32,.5);transition:transform .4s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;inset:auto 10px 10px;z-index:45;background:rgba(22,39,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px;border-radius:999px;transform:translateY(130%);transition:transform .6s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:grid;place-items:center;min-height:48px;border-radius:999px;font-weight:600;font-size:15px}
+  .mbar a:first-child{background:var(--copper);color:#fff}
+  .mbar a:last-child{color:#EDEBE3}
+  .wa{bottom:84px;width:52px;height:52px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .wa.show{opacity:1;pointer-events:auto}
+}
+
+/* responsive */
+@media(max-width:980px){
+  .hgrid,.agrid,.bgrid,.kgrid,.cgrid,.fgrid,.igrid,.sol-head,.when{grid-template-columns:1fr}
+  .hgrid .stage{order:-1;max-width:420px;margin-top:-10px}
+  .cards{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:1fr 1fr}.sgrid>div:first-child{grid-column:1/-1}
+  .track{grid-template-columns:1fr;gap:14px}
+  .rail{right:34px;left:auto;top:30px;bottom:30px;width:2px;height:auto}
+  .rail i{transform-origin:top;transform:scaleY(var(--p,0))}.rail b{display:none}
+  .step{display:grid;grid-template-columns:70px 1fr;text-align:start;gap:18px;align-items:center}
+  .step .dot{margin:0}
+  .deliver{grid-template-columns:1fr}.deliver img{width:150px}
+  .wcards,.stories{grid-template-columns:1fr}
+  .portrait{max-width:380px;margin-inline:auto;width:100%}
+  .fgr{grid-template-columns:1fr 1fr}.fgr>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .hero{padding-top:100px}
+  .hgrid .stage{max-width:250px}
+  .hero h1{font-size:40px}
+  .chip{display:none}
+  .trust{gap:18px}
+  .cards,.when ul,.lists,.deliver ul,.f2,.sgrid{grid-template-columns:1fr}
+  .stat{gap:16px}.gauge{width:92px;height:92px}
+  .bk{grid-template-columns:1fr}.bk img{width:110px}
+  .ctas .btn{flex:1 1 100%;justify-content:center}
+  .wfoot{flex-direction:column;align-items:stretch}
+  .fgr{grid-template-columns:1fr}
+  .logo img{height:38px}
+  .scrollcue{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true">
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(212,162,118,.35)" stroke-width="1"/><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(212,162,118,.18)" stroke-dasharray="2 6"/><g class="ndl"><path d="M60 14 L70 58 L60 52 L50 58Z" fill="#D4A276"/><path d="M60 106 L50 62 L60 68 L70 62Z" fill="#2E7D74"/></g><circle cx="60" cy="60" r="5" fill="#EDEBE3"/></svg>
+</div>
+<div id="prog"></div><div id="cur"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="logo" aria-label="بوصلة الإنسان"><img src="a/logo_full.png" alt="بوصلة الإنسان"></a>
+    <ul class="links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#about">عن بوصلة</a></li>
+      <li><a href="#solutions">حلول الجهات</a></li>
+      <li><a href="#individuals">خدمات الأفراد</a></li>
+      <li><a href="#workshops">الورش والشراكات</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-p" data-aud="org" data-type="التقييم السلوكي للقيادات">ناقش احتياج فريقك</a>
+    <button class="burger" id="bg" aria-label="القائمة"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="dr" aria-label="القائمة">
+  <a href="#home">الرئيسية</a><a href="#about">عن بوصلة</a><a href="#solutions">حلول الجهات</a><a href="#individuals">خدمات الأفراد</a><a href="#workshops">الورش والشراكات</a><a href="#contact">تواصل معنا</a>
+  <a href="#contact" class="btn btn-p" style="font:600 16px var(--sans)">ناقش احتياج فريقك</a>
+</nav>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero" id="home">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kicker">حلول التقييم السلوكي والتطوير القيادي</span>
+      <h1><span class="ln"><span>نفهم <span class="kash cu">الإنسان..<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M296 18 C200 30 90 26 4 12" fill="none" stroke="#B57A4A" stroke-width="4" stroke-linecap="round"/></svg></span></span></span><span class="ln"><span>لنطوّر القيادة.</span></span></h1>
+      <p class="lead muted">حلول استشارية متخصصة في التقييم السلوكي والتطوير المهني والقيادي، تساعد الجهات على فهم قدرات قياداتها وفرقها، وتحديد أولويات التطوير، واتخاذ قرارات تستند إلى فهم أعمق للإنسان.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn btn-p mag" data-aud="org" data-type="التقييم السلوكي للقيادات">ناقش احتياج فريقك <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        <a href="#individuals" class="btn btn-g mag">استكشف خدمات الأفراد</a>
+      </div>
+      <div class="trust">
+        <div><b>+850</b><small>ساعة استشارية وتحليل مقاييس</small></div>
+        <div><b>+350</b><small>ساعة كوتشنج فردي وقيادي</small></div>
+        <div><b>Birkman</b><small>مستشار معتمد</small></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="dial" viewBox="0 0 600 600" aria-hidden="true" id="dial"></svg>
+      <svg class="dial2" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="296" fill="none" stroke="#1D3B42" stroke-opacity=".12" stroke-dasharray="1 9"/></svg>
+      <div class="mark" id="mark"><img src="a/hero-mark.webp" alt="علامة بوصلة الإنسان"></div>
+      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+      <div class="chip c1"><i>B</i><div><b>مقياس بيركمان</b><br><span class="muted">4 أبعاد للسلوك</span></div></div>
+      <div class="chip c2"><i>↗</i><div><b>أولويات تطوير</b><br><span class="muted">مبنية على نتائج التقييم</span></div></div>
+    </div>
+  </div>
+  <div class="scrollcue"><span></span>مرّر للاستكشاف</div>
+</section>
+
+<!-- 02 STATS -->
+<section class="stats band dark" style="padding:70px 0">
+  <div class="wrap sgrid rv" id="stats">
+    <div><span class="kicker">بوصلة الإنسان بالأرقام</span><h2>خبرة في فهم الإنسان وتطوير قدراته</h2></div>
+    <div class="stat"><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(237,235,227,.1)" stroke-width="6"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="#D4A276" stroke-width="6" stroke-linecap="round" style="--o:40"/></svg></div><div><div class="num">+<span data-n="850">0</span></div><p>ساعة استشارية وتحليل مقاييس</p></div></div>
+    <div class="stat"><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(237,235,227,.1)" stroke-width="6"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="#2E9E90" stroke-width="6" stroke-linecap="round" style="--o:180"/></svg></div><div><div class="num">+<span data-n="350">0</span></div><p>ساعة كوتشنج فردي وقيادي</p></div></div>
+  </div>
+</section>
+
+<!-- 03 ABOUT -->
+<section class="band" id="about">
+  <div class="wrap agrid">
+    <div>
+      <span class="kicker rv">من نحن</span>
+      <h2 class="rv d1">لكل رحلة تطوير.. <span class="cu">بوصلة</span></h2>
+      <p class="lead muted rv d2" style="margin-top:18px">بوصلة الإنسان، علامة استشارية متخصصة في التقييم السلوكي والتطوير المهني والقيادي، نعمل على مساعدة الأفراد والجهات في اكتشاف القدرات وفهم الدوافع والاحتياجات السلوكية، وتوظيفها في بناء مسارات تطوير تتناسب مع أهدافهم وتطلعاتهم.</p>
+      <p class="muted rv d2">ننطلق من إيماننا بأن فهم الإنسان هو أساس تطويره، وأن فاعلية المؤسسات تبدأ من وعي قياداتها وقدرتها على فهم فرق العمل.</p>
+      <div class="vm">
+        <article class="rv d1"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span><h3>رؤيتنا</h3><p>أن نكون شريكًا موثوقًا في تطوير الإنسان والقيادات، والمساهمة في بناء بيئات عمل أكثر وعيًا وفاعلية.</p></article>
+        <article class="rv d2"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><h3>رسالتنا</h3><p>تقديم حلول استشارية قائمة على المقاييس السلوكية والمنهجيات المهنية، تساعد الأفراد والجهات على اكتشاف إمكاناتهم وتحديد اتجاهاتهم التطويرية.</p></article>
+      </div>
+      <div class="quote rv d3"><small style="display:block;font:500 14px var(--sans);color:var(--copper2);margin-bottom:6px">فلسفتنا</small>لا يبدأ التطوير بإعطاء الإجابات، بل بفهم الإنسان وطرح الأسئلة الصحيحة.</div>
+    </div>
+    <div class="aimg rv d2"><div class="bg"></div><img src="a/head.webp" alt="" id="headimg"></div>
+  </div>
+</section>
+
+<!-- 04 SOLUTIONS -->
+<section class="band" id="solutions" style="padding-top:0">
+  <div class="wrap">
+    <div class="sol-head">
+      <div><span class="kicker rv">حلول الجهات</span><h2 class="rv d1">قيادات أكثر وعيًا.. <span class="cu">وفرق أكثر فاعلية</span></h2></div>
+      <p class="muted rv d2" style="margin:0">نساعد الجهات الحكومية والشركات وإدارات الموارد البشرية والتعلّم والتطوير على فهم الخصائص السلوكية لقياداتها وفرقها، وبناء أولويات تطوير تستند إلى نتائج التقييم واحتياجات العمل.</p>
+    </div>
+    <div class="bk rv"><img src="a/magnifier.webp" alt=""><div><h3>التقييم السلوكي للفرق القيادية</h3><p style="margin:0;color:#C9D3D1">حل استشاري يعتمد على مقياس بيركمان (Birkman)، لفهم الأنماط السلوكية والاهتمامات والدوافع والاحتياجات المهنية لدى القيادات وأعضاء فرق العمل.</p></div></div>
+    <h3 class="rv" style="margin:44px 0 20px;font-size:26px">كيف نساعد جهتك؟</h3>
+    <div class="cards">
+      <div class="card tilt rv d1"><span class="glare"></span><img src="a/leaders.webp" alt=""><h3>تطوير القيادات</h3><p>فهم الأنماط القيادية ونقاط القوة والاحتياجات السلوكية، وتحديد فرص التطوير بما يتناسب مع المسؤوليات القيادية.</p></div>
+      <div class="card tilt rv d2"><span class="glare"></span><img src="a/network.webp" alt=""><h3>تطوير فرق العمل</h3><p>فهم الاختلافات السلوكية بين أعضاء الفريق، وتعزيز التواصل والتكامل والتعاون في بيئة العمل.</p></div>
+      <div class="card tilt rv d3"><span class="glare"></span><img src="a/analysis.webp" alt=""><h3>تحديد الاحتياجات التطويرية</h3><p>دعم إدارات الموارد البشرية في تحديد أولويات التطوير الفردية والجماعية، وتصميم البرامج وفق الاحتياجات الفعلية.</p></div>
+      <div class="card tilt rv d4"><span class="glare"></span><img src="a/growth.webp" alt=""><h3>إعداد قيادات المستقبل</h3><p>مساندة الكفاءات الواعدة في اكتشاف قدراتها وفهم احتياجاتها التطويرية والاستعداد لمسؤوليات قيادية أكبر.</p></div>
+    </div>
+    <div class="when rv">
+      <div><h2 style="font-size:clamp(26px,3vw,36px)">متى تحتاج جهتك إلى <span class="cu">التقييم السلوكي؟</span></h2><a href="#contact" class="btn btn-p mag" data-aud="org" data-type="التقييم السلوكي للقيادات" style="margin-top:26px">ناقش احتياج جهتك</a></div>
+      <ul id="whenlist"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 METHOD -->
+<section class="band method dark" id="method">
+  <div class="wrap">
+    <span class="kicker rv">منهجيتنا</span>
+    <h2 class="rv d1">من فهم السلوك إلى <span style="color:var(--copper2)">تحديد مسار التطوير</span></h2>
+    <p class="lead muted rv d2" style="margin-top:14px">نعمل وفق منهجية تربط نتائج التقييم السلوكي بواقع العمل ومستهدفات الجهة.</p>
+    <div class="track" id="track">
+      <div class="rail" id="rail"><i></i><b><svg viewBox="0 0 20 20"><path d="M2 10 L18 4 L13 10 L18 16Z" fill="#D4A276"/></svg></b></div>
+    </div>
+    <div class="deliver rv">
+      <img src="a/docs.webp" alt="">
+      <div><h3 style="font-size:26px">ماذا تستلم جهتك؟</h3><small class="muted">بحسب نطاق المشروع المتفق عليه</small>
+        <ul><li>تقارير التقييم السلوكي.</li><li>تحليل الأنماط السلوكية للقيادات والفرق.</li><li>جلسات قراءة وتفسير النتائج.</li><li>تحديد نقاط القوة وفرص التطوير.</li><li>توصيات تدعم قرارات التطوير المهني والقيادي.</li></ul></div>
+      <a href="#contact" class="btn btn-p mag" data-aud="org" data-type="التقييم السلوكي للقيادات">اطلب تواصلًا</a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BIRKMAN -->
+<section class="band" id="birkman">
+  <div class="wrap bgrid">
+    <div class="wheel rv"><svg viewBox="0 0 520 520" id="wheel" role="img" aria-label="أبعاد مقياس بيركمان الأربعة"></svg></div>
+    <div class="qpanel">
+      <span class="kicker rv">مقياس بيركمان Birkman</span>
+      <h2 class="rv d1">ما وراء <span class="cu">السلوك الظاهر</span></h2>
+      <p class="muted rv d2" style="margin-top:16px">قد يتشابه الأشخاص في خبراتهم ومهاراتهم، لكنهم يختلفون في دوافعهم واحتياجاتهم وطريقة تفاعلهم مع بيئة العمل. يساعد مقياس بيركمان على فهم هذه الاختلافات، من خلال أربعة أبعاد رئيسية:</p>
+      <div class="qtabs rv d2" id="qtabs" role="tablist"></div>
+      <div class="qbox rv d3" id="qbox"></div>
+      <div class="why rv d3"><b>لماذا بيركمان؟</b> لأنه يساعد على بناء فهم أعمق للسلوك الإنساني، ويوفر مؤشرات تدعم التطوير المهني والقيادي وتحسين التواصل داخل فرق العمل.</div>
+      <a href="#contact" class="btn btn-g mag rv" style="margin-top:24px">اكتشف كيف تستفيد من التقييم</a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 KHALED -->
+<section class="band khaled dark" id="khaled">
+  <div class="wrap kgrid">
+    <div class="portrait rv"><img src="a/khaled.webp" alt="خالد الغامدي، مؤسس بوصلة الإنسان" loading="lazy"><span class="badge"><b>+850</b>ساعة استشارية</span></div>
+    <div>
+      <span class="kicker rv">عن المؤسس</span>
+      <h2 class="rv d1" style="font-size:clamp(24px,2.6vw,32px);color:#EDEBE3">خبرة مهنية.. ورؤية إنسانية</h2>
+      <div class="kname rv d1">خالد الغامدي</div>
+      <div class="role rv d2"><span>مؤسس بوصلة الإنسان</span><span>مستشار مقاييس سلوكية ومهنية</span><span>كوتش قيادي ومهني</span></div>
+      <p class="rv d2" style="color:#D7DEDC">متخصص في التقييم السلوكي والتطوير المهني والقيادي، يعمل على مساعدة الأفراد والقيادات وفرق العمل في اكتشاف قدراتهم وفهم دوافعهم واحتياجاتهم، وتحديد المسارات التطويرية المناسبة لهم.</p>
+      <p class="muted rv d2">يجمع في ممارسته بين المقاييس السلوكية والكوتشنج والخبرة الاستشارية، بما يساعد على ربط نتائج التقييم بالتحديات المهنية والقيادية.</p>
+      <h3 class="rv" style="margin-top:30px;font-size:20px;color:var(--copper2)">الخبرات والاعتمادات المهنية</h3>
+      <div class="creds rv d1" id="creds"></div>
+      <a href="#" data-link="linkedin" target="_blank" rel="noopener" class="btn btn-g mag li rv"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg> تعرّف على المسيرة المهنية عبر LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WORKSHOPS -->
+<section class="band" id="workshops">
+  <div class="wrap">
+    <span class="kicker rv">الورش والشراكات</span>
+    <h2 class="rv d1">نطوّر الإنسان في <span class="cu">مختلف مراحل رحلته</span></h2>
+    <p class="lead muted rv d2" style="margin-top:14px">نقدّم ورشًا وبرامج تطويرية بالتعاون مع الجهات والمؤسسات التعليمية والجمعيات، بهدف تعزيز الوعي بالذات وتنمية القدرات المهنية والقيادية.</p>
+    <div class="wcards">
+      <article class="wc rv d1"><div class="ph"><img src="a/ws2.webp" alt="ورشة تطوير القيادات"><span>الجهات الحكومية والشركات</span></div><div class="bd"><h3>تطوير القيادات</h3><p>ورش تستهدف القيادات والمديرين في الجهات الحكومية والشركات، وتساعدهم على فهم أنماطهم السلوكية وتطوير أساليب التواصل وقيادة فرق العمل.</p></div></article>
+      <article class="wc rv d2"><div class="ph"><img src="a/ws3.webp" alt="ورشة قادة الفرق التطوعية"><span>الجمعيات والقطاع غير الربحي</span></div><div class="bd"><h3>تطوير قادة الفرق التطوعية</h3><p>ورش موجهة للجمعيات والقطاع غير الربحي، تساهم في تنمية القدرات القيادية وفهم أعضاء الفرق وتعزيز فاعلية العمل التطوعي.</p></div></article>
+      <article class="wc rv d3"><div class="ph"><img src="a/ws1.webp" alt="ورشة التوجيه المهني"><span>طلاب المرحلة الثانوية</span></div><div class="bd"><h3>التوجيه المهني لطلاب الثانوي</h3><p>ورش تساعد الطلاب على اكتشاف ميولهم واهتماماتهم المهنية، وتوسيع وعيهم بالخيارات الدراسية والمهنية، واتخاذ قرارات أكثر وضوحًا بشأن مستقبلهم.</p></div></article>
+    </div>
+    <div class="wfoot rv">
+      <div class="soon"><i></i>رابط التسجيل يظهر هنا تلقائيًا عند تأكيد موعد الورشة القادمة</div>
+      <a href="#contact" class="btn btn-p mag" data-aud="ws">اطلب استضافة ورشة</a>
+    </div>
+  </div>
+</section>
+
+<!-- 09 INDIVIDUALS -->
+<section class="band ind" id="individuals">
+  <div class="wrap igrid">
+    <div>
+      <span class="kicker rv">خدمات الأفراد</span>
+      <h2 class="rv d1">اكتشف ذاتك.. <span class="cu">وحدّد اتجاهك</span></h2>
+      <p class="lead rv d2" style="margin-top:16px">هل تعرف ما الذي يحفّزك؟ وما البيئة التي تساعدك على تقديم أفضل ما لديك؟ وهل يتناسب مسارك المهني مع اهتماماتك واحتياجاتك؟</p>
+      <p class="muted rv d2">نساعدك من خلال التقييم السلوكي وجلسات قراءة النتائج على فهم ذاتك بصورة أعمق، واكتشاف إمكاناتك، واتخاذ قرارات مهنية أكثر وعيًا.</p>
+      <div class="lists">
+        <div class="rv d1"><h3>لمن تناسب الخدمة؟</h3><ul><li>الباحثون عن اتجاه مهني مناسب.</li><li>الموظفون الراغبون في تطوير مسيرتهم المهنية.</li><li>المقبلون على أدوار ومسؤوليات قيادية.</li><li>الراغبون في فهم ذواتهم وأنماطهم السلوكية.</li></ul></div>
+        <div class="rv d2"><h3>ماذا ستكتشف؟</h3><ul><li>اهتماماتك وميولك المهنية.</li><li>نقاط قوتك وفرص تطويرك.</li><li>أسلوبك في التواصل والعمل.</li><li>احتياجاتك في بيئة العمل.</li><li>استجاباتك في حالات الضغط.</li><li>المجالات المهنية التي يمكنك استكشافها.</li></ul></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="rv" style="font-size:26px;margin-bottom:20px">رحلتك مع بوصلة الإنسان</h3>
+      <div class="journey">
+        <div class="jn rv d1"><span class="n">1</span><div><h3>اللقاء التعريفي</h3><div class="tag"><span>30 دقيقة</span><span class="free">مجانًا</span></div><p>لقاء للتعرّف على احتياجك، والإجابة عن استفساراتك، وشرح آلية التقييم السلوكي.</p></div></div>
+        <div class="jn rv d2"><span class="n">2</span><div><h3>التقييم السلوكي</h3><div class="tag"><span>مقياس بيركمان</span></div><p>استكمال مقياس بيركمان للتعرّف على اهتماماتك وأنماطك السلوكية واحتياجاتك المهنية.</p></div></div>
+        <div class="jn rv d3"><span class="n">3</span><div><h3>جلسة قراءة النتائج</h3><div class="tag"><span>90 دقيقة</span><span class="paid">جلسة مدفوعة</span></div><p>جلسة استشارية متخصصة لفهم نتائج تقييمك، وربطها بواقعك المهني وتطلعاتك المستقبلية.</p></div></div>
+      </div>
+      <a href="#contact" data-aud="ind" data-type="اللقاء التعريفي المجاني (30 دقيقة)" class="btn btn-p mag rv" id="book" style="margin-top:26px;width:100%;justify-content:center">احجز جلستك <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PARTNERS + 11 STORIES -->
+<section class="band" id="partners">
+  <div class="wrap" id="phead" style="text-align:center">
+    <span class="kicker rv">شركاء النجاح</span>
+    <h2 class="rv d1">شراكات تضع الإنسان <span class="cu">في قلب التطوير</span></h2>
+    <p class="muted rv d2" style="margin:14px auto 0;max-width:60ch">نعمل على بناء شراكات مهنية مع الجهات التي تؤمن بأهمية تطوير الإنسان وتنمية القدرات القيادية والمهنية.</p>
+  </div>
+  <div class="marq rv"><div class="mt" id="mt"></div></div>
+  <div class="wrap" id="sblock" style="margin-top:110px">
+    <span class="kicker rv">تجارب المستفيدين</span>
+    <h2 class="rv d1">تجارب ملهمة في <span class="cu">اكتشاف الذات والتطوير</span></h2>
+    <p class="muted rv d2" style="margin-top:14px;max-width:70ch">لكل إنسان رحلة مختلفة، ولكل تجربة تطويرية أهدافها وتطلعاتها. تعرّف على تجارب المستفيدين من خدمات بوصلة الإنسان في التقييم السلوكي والتطوير المهني والقيادي.</p>
+    <div class="stories" id="stories"></div>
+  </div>
+</section>
+
+<!-- 12 FAQ -->
+<section class="band" id="faq" style="padding-top:20px">
+  <div class="wrap fgrid">
+    <div><span class="kicker rv">الأسئلة الشائعة</span><h2 class="rv d1">إجابات تساعدك <span class="cu">على البدء</span></h2><img src="a/handshake.webp" alt="" class="rv d2" style="width:70%;margin-top:30px"></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<!-- 13 CONTACT -->
+<section class="band contact dark" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <span class="kicker rv">التواصل</span>
+      <h2 class="rv d1" style="color:#EDEBE3">لنتحدث عن <span style="color:var(--copper2)">خطوتكم القادمة</span></h2>
+      <p class="muted rv d2" style="margin-top:16px">سواء كنتم تسعون إلى تطوير قياداتكم، أو فهم احتياجات فرق العمل، أو استضافة ورشة متخصصة، نرحب بمناقشة احتياجكم وتحديد الحل المناسب لأهدافكم.</p>
+      <div class="chan rv d2">
+        <a href="https://wa.me/966590555525" target="_blank" rel="noopener" data-ev="whatsapp_click"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg></i><span>واتساب<small dir="ltr">+966 59 055 5525</small></span></a>
+        <a href="#" data-link="linkedin" target="_blank" rel="noopener"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></i><span>LinkedIn<small>خالد الغامدي</small></span></a>
+        <a href="#" data-link="instagram" target="_blank" rel="noopener"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i><span>Instagram<small>بوصلة الإنسان</small></span></a>
+      </div>
+    </div>
+    <form id="form" class="rv d1" novalidate>
+      <h3 style="font-size:24px;margin-bottom:6px">نموذج التواصل والتسجيل</h3>
+      <p class="muted" style="font-size:15px;margin-bottom:16px">نموذج واحد للجهات والأفراد والورش. نرد عليكم خلال يوم عمل واحد.</p>
+      <div class="seg" id="seg" role="tablist" aria-label="نوع الزائر"><i id="segpill"></i><button type="button" role="tab" data-a="org" aria-selected="true">جهة</button><button type="button" role="tab" data-a="ind">فرد</button><button type="button" role="tab" data-a="ws">استضافة ورشة</button></div>
+      <input type="hidden" name="audience" id="aud" value="org">
+      <div class="f2">
+        <div class="fl"><input id="fn" name="name" placeholder=" " required autocomplete="name"><label for="fn">الاسم الكامل</label></div>
+        <div class="fl" data-for="org ws"><input id="org" name="org" placeholder=" " required autocomplete="organization"><label for="org">اسم الجهة</label></div>
+        <div class="fl" data-for="ind"><input id="ph" name="phone" type="tel" placeholder=" " autocomplete="tel" dir="ltr" style="text-align:right"><label for="ph">رقم الجوال</label></div>
+      </div>
+      <div class="fl"><input id="em" type="email" name="email" placeholder=" " required autocomplete="email" dir="auto"><label for="em" id="emlbl">البريد الإلكتروني للعمل</label></div>
+      <fieldset class="types" id="types"><legend id="tlg">نوع الطلب</legend><div id="tlist" style="display:contents"></div></fieldset>
+      <div class="fl"><textarea id="msg" name="msg" placeholder=" " required></textarea><label for="msg" id="msglbl">أخبرنا عن احتياجك</label></div>
+      <label class="consent"><input type="checkbox" id="consent" required> <span>أوافق على <a href="privacy.html" target="_blank">سياسة الخصوصية</a> واستخدام بياناتي للتواصل بخصوص هذا الطلب.</span></label>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website" id="hp" tabindex="-1" autocomplete="off"></div>
+      <p class="ferr" id="ferr" role="alert"></p>
+      <div class="fbot"><small>نرد عليكم خلال يوم عمل واحد.</small><button class="btn btn-p mag" type="submit">إرسال الطلب <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div>
+      <div class="ok" role="status" aria-live="polite"><div>
+        <svg width="96" height="96" viewBox="0 0 96 96"><circle class="rg" cx="48" cy="48" r="44" fill="none" stroke="#B57A4A" stroke-width="3"/><path class="ck" d="M30 49 l12 12 l24 -26" fill="none" stroke="#1D3B42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>شكرًا لتواصلكم مع بوصلة الإنسان.</h3><p class="muted">تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="https://bosla-vert.vercel.app/" target="_blank" rel="noopener" class="btn btn-p" id="bookmeet">احجز موعد اللقاء التعريفي الآن</a><button type="button" class="btn btn-g" id="again">إرسال طلب آخر</button></div></div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="a/logo_light.png" class="big" alt="">
+  <div class="wrap">
+    <div class="fgr">
+      <div><img src="a/logo_light.png" class="fl" alt="بوصلة الإنسان"><p style="font:700 22px var(--serif);color:#EDEBE3;margin-bottom:6px">نفهم الإنسان.. لنطوّر القيادة.</p><p>حلول استشارية في التقييم السلوكي والتطوير المهني والقيادي للأفراد والجهات.</p></div>
+      <div><h4>روابط سريعة</h4><ul><li><a href="#about">عن بوصلة الإنسان</a></li><li><a href="#solutions">حلول الجهات</a></li><li><a href="#individuals">خدمات الأفراد</a></li><li><a href="#workshops">الورش والشراكات</a></li><li><a href="#contact">تواصل معنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
+      <div><h4>تابعونا</h4><div class="soc"><a href="#" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a href="#" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="https://wa.me/966590555525" target="_blank" rel="noopener" data-ev="whatsapp_click" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.6z"/></svg></a></div></div>
+    </div>
+    <div class="copy"><span>جميع الحقوق محفوظة لبوصلة الإنسان © <span id="cy">2026</span></span><a href="privacy.html">سياسة الخصوصية</a></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/966590555525" target="_blank" rel="noopener" data-ev="whatsapp_click" class="wa" aria-label="واتساب"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg></a>
+<div class="mbar" id="mbar"><a href="#contact">ناقش احتياج فريقك</a><a href="#contact" data-aud="ind" data-type="اللقاء التعريفي المجاني (30 دقيقة)">احجز جلستك</a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shot=location.hash==='#shot';if(shot){document.documentElement.style.scrollBehavior='auto';document.getElementById('cur').style.display='none'}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* data */
+const when=['عند إعداد برامج تطوير القيادات.','عند بناء خطط التطوير الفردية.','عند مواجهة تحديات التواصل داخل الفرق.','عند تأهيل الكفاءات للأدوار القيادية.','عند تشكيل فرق عمل جديدة.','عند الحاجة إلى فهم السلوك القيادي تحت الضغط.'];
+const steps=[['فهم الاحتياج','التعرّف على أهداف الجهة وتحدياتها وتحديد نطاق التقييم.'],['التقييم السلوكي','تطبيق المقاييس السلوكية المناسبة وفق أهداف المشروع.'],['تحليل النتائج','فهم الأنماط السلوكية والاهتمامات والدوافع والاحتياجات المهنية.'],['قراءة النتائج','تفسير نتائج التقييم وربطها بالأدوار القيادية وواقع بيئة العمل.'],['تحديد أولويات التطوير','تحويل نتائج التقييم إلى توصيات تدعم بناء المسارات التطويرية الفردية والجماعية.']];
+const quads=[['الاهتمامات','ما الأنشطة والمجالات التي تستمتع بها وتنجذب إليها؟'],['السلوك المعتاد','كيف تتعامل مع الآخرين وتمارس مهامك في الظروف الطبيعية؟'],['الاحتياجات','ما الظروف والعوامل التي تحتاج إليها لتقديم أفضل ما لديك؟'],['سلوك الضغط','كيف تتغير استجاباتك عندما لا تُلبّى احتياجاتك؟']];
+const creds=['مقياس بيركمان (Birkman)','مقياس جالوب (Gallup)','الكوتشنج المهني والقيادي','برامج التطوير القيادي (LMI)','التدريب والتطوير المهني'];
+const faqs=[['ما هو التقييم السلوكي؟','أداة تساعد على فهم الأنماط السلوكية والاهتمامات والاحتياجات والدوافع لدى الفرد، بما يدعم الوعي بالذات وتحديد فرص التطوير.'],['ما الفرق بين التقييم السلوكي وجلسة قراءة النتائج؟','يوفر التقييم مؤشرات حول خصائصك السلوكية والمهنية، بينما تساعدك جلسة قراءة النتائج على فهم هذه المؤشرات وربطها بواقعك وأهدافك.'],['هل يمكن تطبيق التقييم على فريق عمل كامل؟','نعم، يمكن تقديم التقييم للقيادات وفرق العمل وفق نطاق يتناسب مع أهداف الجهة واحتياجاتها.'],['هل يحدد مقياس بيركمان التخصص أو الوظيفة المناسبة لي؟','يساعدك المقياس على استكشاف اهتماماتك واحتياجاتك المهنية، ويدعم اتخاذ القرار، لكنه لا يحدد مستقبلك المهني بمعزل عن خبراتك ومهاراتك وظروفك.'],['هل يمكن للجهات طلب ورش مخصصة؟','نعم، يمكن مناقشة احتياجات الجهة وتحديد موضوع الورشة والفئة المستهدفة والأهداف التطويرية.'],['كم تستغرق جلسة قراءة النتائج للأفراد؟','تستغرق جلسة قراءة النتائج 90 دقيقة، يتم خلالها تفسير نتائج التقييم ومناقشة دلالاتها المهنية والسلوكية.'],['كيف يتم التعامل مع خصوصية نتائج التقييم؟','تُوضّح آلية التعامل مع النتائج وحدود مشاركتها قبل بدء الخدمة، وفق نطاق العمل وسياسة الخصوصية المعتمدة.']];
+const AUD={org:{group:'طلبات الجهات',legend:'نوع الطلب',types:['التقييم السلوكي للقيادات','تقييم فرق العمل','شراكة استشارية','استفسار آخر'],email:'البريد الإلكتروني للعمل',msg:'أخبرنا عن احتياجك'},
+ind:{group:'طلبات الأفراد',legend:'الخدمة المطلوبة',types:['اللقاء التعريفي المجاني (30 دقيقة)','التقييم السلوكي + جلسة قراءة النتائج','استفسار آخر'],email:'البريد الإلكتروني',msg:'ما الذي تودّ اكتشافه أو تطويره؟'},
+ws:{group:'طلبات الورش',legend:'مسار الورشة',types:['تطوير القيادات','تطوير قادة الفرق التطوعية','التوجيه المهني لطلاب الثانوي'],email:'البريد الإلكتروني للعمل',msg:'الفئة المستهدفة والعدد التقريبي والموعد المقترح'}};
+const chk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#F5E8DC"/><path d="m7 12 3.5 3.5L17 9" stroke="#B57A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+$('#whenlist').innerHTML=when.map((w,i)=>`<li class="rv d${i%3+1}">${chk}<span>${w}</span></li>`).join('');
+$('#track').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="step rv d${i%4+1}"><div class="dot">0${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join(''));
+$('#creds').innerHTML=creds.map(c=>`<div class="cred"><i>✓</i>${c}</div>`).join('');
+$('#faqs').innerHTML=faqs.map((f,i)=>`<div class="fq rv${i===0?' open':''}"><button aria-expanded="${i===0}">${f[0]}<i></i></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join('');
+const setAud=(a,type)=>{const A=AUD[a];$('#aud').value=a;
+$$('#seg button').forEach((b,i)=>{const on=b.dataset.a===a;b.setAttribute('aria-selected',on);if(on)$('#segpill').style.transform=`translateX(${-i*100}%)`});
+$$('[data-for]').forEach(el=>{const on=el.dataset.for.split(' ').includes(a);el.classList.toggle('hide',!on);const inp=el.querySelector('input');if(inp)inp.required=on&&(inp.id!=='ph'||a==='ind')});
+$('#tlg').textContent=A.legend;$('#emlbl').textContent=A.email;$('#msglbl').textContent=A.msg;
+$('#tlist').innerHTML=A.types.map((t,i)=>`<label style="animation-delay:${i*.05}s"><input type="radio" name="type" value="${t}" ${(type?t===type:i===0)?'checked':''}><span>${t}</span></label>`).join('');};
+$$('#seg button').forEach(b=>b.addEventListener('click',()=>setAud(b.dataset.a)));setAud('org');
+const pl=Array.from({length:7},(_,i)=>`<div class="pl">شعار شريك ${i+1}</div>`).join('');
+$('#mt').innerHTML=pl+pl;
+$('#stories').innerHTML=[1,2,3].map(i=>`<div class="story rv d${i}"><div class="skel"><i style="width:92%"></i><i style="width:80%"></i><i style="width:86%"></i><i style="width:55%"></i></div><div class="who"><b></b>تجربة مستفيد ${i}</div></div>`).join('');
+
+/* compass dial */
+{const d=$('#dial');let h='<circle cx="300" cy="300" r="290" fill="none" stroke="#1D3B42" stroke-opacity=".14"/><circle cx="300" cy="300" r="236" fill="none" stroke="#B57A4A" stroke-opacity=".25"/>';
+for(let i=0;i<120;i++){const a=i*3*Math.PI/180,L=i%10===0?20:i%5===0?12:6,r1=288,r2=r1-L;
+h+=`<line x1="${300+r1*Math.sin(a)}" y1="${300-r1*Math.cos(a)}" x2="${300+r2*Math.sin(a)}" y2="${300-r2*Math.cos(a)}" stroke="${i%30===0?'#B57A4A':'#1D3B42'}" stroke-opacity="${i%10===0?.55:.22}" stroke-width="${i%10===0?2:1}"/>`;
+if(i%10===0&&i%30!==0){h+=`<text x="${300+252*Math.sin(a)}" y="${300-252*Math.cos(a)+4}" text-anchor="middle" font-size="11" fill="#1D3B42" fill-opacity=".4" font-family="sans-serif">${i*3}</text>`}}
+[['ش',0],['ق',90],['ج',180],['غ',270]].forEach(([t,deg])=>{const a=deg*Math.PI/180;h+=`<text x="${300+252*Math.sin(a)}" y="${300-252*Math.cos(a)+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#B57A4A">${t}</text>`});
+d.innerHTML=h;}
+
+/* birkman wheel */
+{const w=$('#wheel'),cx=260,cy=260,R=230,r=86;
+const cols=['#1D3B42','#24555C','#2E6F6A','#163036'];
+let h=`<circle cx="${cx}" cy="${cy}" r="${R+18}" fill="none" stroke="#1D3B42" stroke-opacity=".1" stroke-dasharray="2 8"/>`;
+quads.forEach((q,i)=>{const a0=(i*90-90+3)*Math.PI/180,a1=(i*90+0-3)*Math.PI/180,
+p=(a,rr)=>`${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)}`;
+const mid=(i*90-45)*Math.PI/180,tx=cx+160*Math.cos(mid),ty=cy+160*Math.sin(mid);
+h+=`<g class="q" data-i="${i}" style="transform-origin:${cx}px ${cy}px" tabindex="0" role="button" aria-label="${q[0]}"><path class="f" d="M${p(a0,r)} L${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r)} A${r} ${r} 0 0 0 ${p(a0,r)}Z" fill="${cols[i]}"/><text x="${tx}" y="${ty+6}" text-anchor="middle">${q[0]}</text></g>`});
+h+=`<circle cx="${cx}" cy="${cy}" r="${r-10}" fill="#F8F8F2" stroke="#B57A4A" stroke-opacity=".5"/><g class="needle" id="needle"><path d="M${cx} ${cy-66} L${cx+11} ${cy} L${cx} ${cy-8} L${cx-11} ${cy}Z" fill="#B57A4A"/><path d="M${cx} ${cy+66} L${cx-11} ${cy} L${cx} ${cy+8} L${cx+11} ${cy}Z" fill="#1D3B42" fill-opacity=".35"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="#1D3B42"/>`;
+w.innerHTML=h;
+$('#qtabs').innerHTML=quads.map((q,i)=>`<button role="tab" data-i="${i}">${q[0]}</button>`).join('');
+let cur=-1;const sel=i=>{if(i===cur)return;cur=i;
+$$('.q').forEach(g=>g.classList.toggle('sel',+g.dataset.i===i));
+$$('#qtabs button').forEach(b=>{b.classList.toggle('sel',+b.dataset.i===i);b.setAttribute('aria-selected',+b.dataset.i===i)});
+$('#needle').style.transform=`rotate(${i*90+45}deg)`;
+const b=$('#qbox');b.innerHTML=`<h3>${quads[i][0]}</h3><p>${quads[i][1]}</p>`;b.classList.remove('sw');void b.offsetWidth;b.classList.add('sw');};
+$$('.q,#qtabs button').forEach(el=>{el.addEventListener('click',()=>{sel(+el.dataset.i);stopAuto()});el.addEventListener('mouseenter',()=>{if(el.classList.contains('q')){sel(+el.dataset.i);stopAuto()}});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+el.dataset.i);stopAuto()}})});
+sel(0);let auto=reduce||shot?null:setInterval(()=>sel((cur+1)%4),3500);const stopAuto=()=>{clearInterval(auto);auto=null};}
+
+/* faq */
+$$('.fq button').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=!f.classList.contains('open');$$('.fq').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(o){f.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+
+/* reveal + counters */
+const count=el=>{const n=+el.dataset.n,t0=performance.now(),D=shot?0:2000;const f=t=>{const k=D?Math.min(1,(t-t0)/D):1;el.textContent=Math.round(n*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach(el=>shot?(el.classList.add('in'),el.querySelectorAll('[data-n]').forEach(count)):io.observe(el));
+
+/* scroll: header, progress, method rail, active link, mobile bar */
+const wa=$('.wa'),hdr=$('#hdr'),prog=$('#prog'),rail=$("#rail"),trk=$("#track"),secs=$$('main section[id]'),mbar=$('#mbar');
+const onScroll=()=>{const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+hdr.classList.toggle('s',y>30);prog.style.transform=`scaleX(${H>0?y/H:0})`;
+mbar.classList.toggle('show',y>innerHeight*.6&&y<H-400);wa.classList.toggle('show',y>innerHeight*.6);
+const r=trk.getBoundingClientRect();let p=(innerHeight*.75-r.top)/(r.height+innerHeight*.15);if(shot)p=1;p=Math.max(0,Math.min(1,p));
+rail.style.setProperty('--p',p);rail.querySelector('i').style.transform=matchMedia('(max-width:980px)').matches?`scaleY(${p})`:`scaleX(${p})`;
+$$('.step').forEach((s,i)=>s.classList.toggle('on',p>=(i)/(steps.length-1)-.02));
+let act='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)act=s.id});
+$$('.links a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+act));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* hero parallax */
+const stage=$('#stage'),mark=$('#mark');
+if(!reduce)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mark.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translate(${x*-14}px,${y*-14}px)`});
+
+/* tilt cards */
+$$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-6px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* magnetic buttons + cursor */
+const cur=$('#cur');let cx=0,cy=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
+const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)};if(!reduce)loop();
+$$('a,button,.q').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* drawer */
+const bg=$('#bg'),dr=$('#dr');bg.addEventListener('click',()=>dr.classList.toggle('open'));$$('#dr a').forEach(a=>a.addEventListener('click',()=>dr.classList.remove('open')));
+
+/* CTA preselects request type */
+$$('[data-aud]').forEach(a=>a.addEventListener('click',()=>setAud(a.dataset.aud,a.dataset.type)));
+
+/* UTM capture (prototype) */
+/* ===== site config (edit here) ===== */
+const CFG={linkedin:'',instagram:'',booking:'https://bosla-vert.vercel.app/'};
+$$('[data-link]').forEach(a=>{const u=CFG[a.dataset.link];if(u)a.href=u;else a.style.display='none'});
+/* ===== tracking ===== */
+window.dataLayer=window.dataLayer||[];
+const track=(ev,p={})=>{try{dataLayer.push({event:ev,...p});if(window.gtag)gtag('event',ev,p);if(window.fbq){if(ev==='form_submit_success')fbq('track','Lead',p);if(ev==='booking_click')fbq('track','Schedule',p)}}catch(e){}};
+/* ===== UTM first/last touch ===== */
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const qs=new URLSearchParams(location.search),touch={};
+['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{if(qs.get(k))touch[k]=qs.get(k)});
+const now=Date.now(),DAY=864e5;let first=LS.get('bh_first');
+if(!first||now-first.ts>30*DAY){first={...touch,referrer:document.referrer||'',landing:location.pathname+location.search,ts:now};LS.set('bh_first',first)}
+if(Object.keys(touch).length)LS.set('bh_last',{...touch,referrer:document.referrer||'',landing:location.pathname+location.search,ts:now});
+const last=LS.get('bh_last')||first;
+const utm={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(last[k])utm[k]=last[k]});
+const bookUrl=()=>{const u=new URL(CFG.booking);Object.entries(utm).forEach(([k,v])=>u.searchParams.set(k,v));if(!utm.utm_source)u.searchParams.set('utm_source','website');return u.toString()};
+$$('[data-ev]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.ev,{location:a.closest('section,footer,header')?.id||'float'})));
+$$('.btn-p,.mbar a').forEach(b=>b.addEventListener('click',()=>track('cta_click',{cta_text:b.textContent.trim(),section:b.closest('section,header,footer,nav,.mbar')?.id||''})));
+/* partners & stories: hidden until real content is added */
+const PARTNERS=[],STORIES=[];
+if(!PARTNERS.length){$('#phead').style.display='none';$('.marq').style.display='none'}
+if(!STORIES.length)$('#sblock').style.display='none';
+if(!PARTNERS.length&&!STORIES.length)$('#partners').style.display='none';
+$('#bookmeet').addEventListener('click',e=>{e.currentTarget.href=bookUrl();track('booking_click',{location:'form_success',...utm})});$('#book').addEventListener('click',()=>track('individual_booking_click',{location:'individuals',...utm}));
+
+/* form */
+const form=$('#form');const t0=Date.now();
+form.addEventListener('submit',async e=>{e.preventDefault();let ok=true;const ferr=$('#ferr');ferr.textContent='';
+form.querySelectorAll('[required]').forEach(i=>{const bad=i.type==='checkbox'?!i.checked:(!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))||(i.id==='ph'&&!/^(\+?966|0)?5\d{8}$/.test(i.value.replace(/[\s-]/g,''))));i.style.borderColor=bad?'#C0563B':'';i.setAttribute('aria-invalid',bad);if(bad)ok=false});
+if(!ok){ferr.textContent='فضلًا أكمل الحقول المطلوبة بشكل صحيح.';return}
+const a=$('#aud').value,btn=form.querySelector('button[type=submit]');btn.disabled=true;
+const data={audience:a,name:$('#fn').value.trim(),org:a==='ind'?'':$('#org').value.trim(),phone:a==='ind'?$('#ph').value.trim():'',email:$('#em').value.trim(),type:form.type.value,message:$('#msg').value.trim(),website:$('#hp').value,elapsed:Date.now()-t0,first_touch:first,last_touch:last,page:location.href};
+try{const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+if(!r.ok||!j.ok)throw new Error(j.error||'failed');
+track('form_submit_success',{audience:a,request_type:data.type,...utm});
+$('#bookmeet').style.display=a==='org'?'':'none';$('#bookmeet').href=bookUrl();form.classList.add('sent')}
+catch(err){ferr.innerHTML='تعذّر إرسال الطلب الآن. حاول مرة أخرى، أو تواصل معنا مباشرة عبر <a href="https://wa.me/966590555525" target="_blank" rel="noopener">واتساب</a>.'}
+finally{btn.disabled=false}});
+$('#again').addEventListener('click',()=>{form.reset();setAud('org');form.classList.remove('sent')});
+
+/* preloader */
+const start=()=>{document.body.classList.add('ready');$('#pre').classList.add('go')};
+if(shot||reduce){$('#pre').style.display='none';document.body.classList.add('ready')}else addEventListener('load',()=>setTimeout(start,1300));
+setTimeout(start,4000);
+}
+</script>
+</body>
+</html>
