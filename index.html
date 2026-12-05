@@ -102,7 +102,7 @@ header.s .logo img{height:40px}
 .drawer .btn{margin-top:22px;align-self:flex-start}
 
 /* hero */
-.hero{min-height:100svh;padding:130px 0 70px;display:flex;align-items:center;overflow:hidden;background:
+.hero{min-height:100svh;padding:130px 0 120px;position:relative;display:flex;align-items:center;overflow:hidden;background:
  radial-gradient(60% 70% at 15% 45%,rgba(46,125,116,.13),transparent 70%),
  radial-gradient(40% 40% at 90% 10%,rgba(181,122,74,.10),transparent 70%),var(--cream)}
 .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
@@ -141,6 +141,7 @@ header.s .logo img{height:40px}
 .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .scrollcue span{width:24px;height:38px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
 .scrollcue span::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--copper);animation:cue 2s infinite}
+@media(max-height:820px){.scrollcue{display:none}}
 @keyframes cue{to{transform:translateY(12px);opacity:0}}
 
 /* reveal */
@@ -473,7 +474,7 @@ footer a:hover{color:var(--copper2)}
       <div class="trust">
         <div><b>+850</b><small>ساعة استشارية وتحليل مقاييس</small></div>
         <div><b>+350</b><small>ساعة كوتشنج فردي وقيادي</small></div>
-        <div><b>Birkman</b><small>مستشار معتمد</small></div>
+        <div><b>بيركمان</b><small>مستشار معتمد</small></div>
       </div>
     </div>
     <div class="stage" id="stage">
