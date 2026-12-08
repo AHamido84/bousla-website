@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'x';
   const now = Date.now(); const h = (hits.get(ip) || []).filter(t => now - t < 600000);
-  if (h.length >= 5) return res.status(429).json({ ok: false, error: 'rate' });
+  if (h.length >= 10) return res.status(429).json({ ok: false, error: 'rate' });
   hits.set(ip, [...h, now]);
 
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
