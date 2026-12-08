@@ -686,8 +686,8 @@ footer a:hover{color:var(--copper2)}
       <div class="fbot"><small>نرد عليكم خلال يوم عمل واحد.</small><button class="btn btn-p mag" type="submit">إرسال الطلب <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div>
       <div class="ok" role="status" aria-live="polite"><div>
         <svg width="96" height="96" viewBox="0 0 96 96"><circle class="rg" cx="48" cy="48" r="44" fill="none" stroke="#B57A4A" stroke-width="3"/><path class="ck" d="M30 49 l12 12 l24 -26" fill="none" stroke="#1D3B42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>شكرًا لتواصلكم مع بوصلة الإنسان.</h3><p class="muted">تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="https://bosla-vert.vercel.app/" target="_blank" rel="noopener" class="btn btn-p" id="bookmeet">احجز موعد اللقاء التعريفي الآن</a><button type="button" class="btn btn-g" id="again">إرسال طلب آخر</button></div></div></div>
+        <h3>شكرًا لتواصلكم مع بوصلة الإنسان.</h3><p class="muted" id="okmsg">تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="https://bosla-vert.vercel.app/" target="_blank" rel="noopener" class="btn btn-p" id="bookmeet">افتح صفحة الحجز الآن</a><button type="button" class="btn btn-g" id="again">إرسال طلب آخر</button></div></div></div>
     </form>
   </div>
 </section>
@@ -843,7 +843,8 @@ const data={audience:a,name:$('#fn').value.trim(),org:a==='ind'?'':$('#org').val
 try{const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
 if(!r.ok||!j.ok)throw new Error(j.error||'failed');
 track('form_submit_success',{audience:a,request_type:data.type,...utm});
-$('#bookmeet').style.display=a==='org'?'':'none';$('#bookmeet').href=bookUrl();form.classList.add('sent')}
+const isInd=a==='ind';$('#bookmeet').style.display=isInd?'':'none';$('#bookmeet').href=bookUrl();$('#okmsg').textContent=isInd?'تم استلام طلبك. جارٍ فتح صفحة الحجز لاختيار موعدك…':'تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.';form.classList.add('sent');
+if(isInd){track('booking_click',{location:'form_success_auto',...utm});setTimeout(()=>{location.href=bookUrl()},1800)}}
 catch(err){ferr.innerHTML='تعذّر إرسال الطلب الآن. حاول مرة أخرى، أو تواصل معنا مباشرة عبر <a href="https://wa.me/966590555525" target="_blank" rel="noopener">واتساب</a>.'}
 finally{btn.disabled=false}});
 $('#again').addEventListener('click',()=>{form.reset();setAud('org');form.classList.remove('sent')});
