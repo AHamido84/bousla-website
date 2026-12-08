@@ -841,6 +841,7 @@ if(!ok){const ph=badList.find(i=>i.id==='ph'&&i.value.trim());ferr.textContent=p
 const a=$('#aud').value,btn=form.querySelector('button[type=submit]');btn.disabled=true;
 const data={audience:a,name:$('#fn').value.trim(),org:a==='ind'?'':$('#org').value.trim(),phone:a==='ind'?normPhone($('#ph').value):'',email:$('#em').value.trim(),type:form.type.value,message:$('#msg').value.trim(),website:$('#hp').value,elapsed:Date.now()-t0,first_touch:first,last_touch:last,page:location.href};
 try{const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+if(r.status===429){ferr.textContent='تم استلام عدة طلبات منك خلال دقائق. انتظر 10 دقائق ثم أعد المحاولة، أو تواصل معنا عبر واتساب.';return}
 if(!r.ok||!j.ok)throw new Error(j.error||'failed');
 track('form_submit_success',{audience:a,request_type:data.type,...utm});
 const isInd=a==='ind';$('#bookmeet').style.display=isInd?'':'none';$('#bookmeet').href=bookUrl();$('#okmsg').textContent=isInd?'تم استلام طلبك. جارٍ فتح صفحة الحجز لاختيار موعدك…':'تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.';form.classList.add('sent');

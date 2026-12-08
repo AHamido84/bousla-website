@@ -20,7 +20,7 @@ function c($v,$n=300){ return mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]/u','
 // simple rate limit: 5 / 10 min / IP
 $rl = sys_get_temp_dir().'/bh_rl_'.md5($_SERVER['REMOTE_ADDR'] ?? 'x');
 $h = array_filter(json_decode(@file_get_contents($rl) ?: '[]', true) ?: [], fn($t)=>time()-$t<600);
-if (count($h) >= 5) { http_response_code(429); echo '{"ok":false,"error":"rate"}'; exit; }
+if (count($h) >= 10) { http_response_code(429); echo '{"ok":false,"error":"rate"}'; exit; }
 $h[] = time(); @file_put_contents($rl, json_encode(array_values($h)));
 
 $b = json_decode(file_get_contents('php://input'), true) ?: [];
