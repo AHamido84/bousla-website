@@ -27,12 +27,14 @@ $b = json_decode(file_get_contents('php://input'), true) ?: [];
 if (!empty($b['website']) || (int)($b['elapsed'] ?? 0) < 3000) { echo '{"ok":true}'; exit; }
 $aud = in_array($b['audience'] ?? '', ['org','ind','ws'], true) ? $b['audience'] : null;
 $name=c($b['name']??'',120); $org=c($b['org']??'',160); $email=c($b['email']??'',160); $msg=c($b['message']??'',3000);
-$phone = preg_replace('/[\s-]/','',c($b['phone']??'',30));
+$phone = c($b['phone']??'',30);
+$phone = strtr($phone, ['٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9','۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9']);
+$phone = preg_replace('/^00/','+',preg_replace('/[\s\-().]/','',$phone));
 $err=[];
 if(!$aud)$err['audience']=1; if(!$name)$err['name']=1;
 if(!filter_var($email,FILTER_VALIDATE_EMAIL))$err['email']=1;
 if($aud!=='ind' && !$org)$err['org']=1;
-if($aud==='ind'){ if(!preg_match('/^(\+?966|0)?5\d{8}$/',$phone))$err['phone']=1; else $phone='+966'.substr($phone,-9); }
+if($aud==='ind'){ if(preg_match('/^(\+?966|0)?5\d{8}$/',$phone)) $phone='+966'.substr($phone,-9); elseif(!preg_match('/^\+?\d{8,15}$/',$phone)) $err['phone']=1; }
 if(!$msg)$err['message']=1;
 $typeLabel = $aud ? ($TYPES[$aud][c($b['type']??'')] ?? null) : null; if(!$typeLabel)$err['type']=1;
 if($err){ http_response_code(422); echo json_encode(['ok'=>false,'errors'=>$err]); exit; }

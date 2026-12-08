@@ -40,13 +40,13 @@ module.exports = async (req, res) => {
   if (Number(b.elapsed) < 3000) return res.json({ ok: true }); // too fast = bot
   const aud = ['org', 'ind', 'ws'].includes(b.audience) ? b.audience : null;
   const name = clean(b.name, 120), org = clean(b.org, 160), email = clean(b.email, 160), msg = clean(b.message, 3000);
-  let phone = clean(b.phone, 30).replace(/[\s-]/g, '');
+  let phone = clean(b.phone, 30).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[\s\-().]/g, '').replace(/^00/, '+');
   const errors = {};
   if (!aud) errors.audience = 1;
   if (!name) errors.name = 1;
   if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = 1;
   if (aud !== 'ind' && !org) errors.org = 1;
-  if (aud === 'ind') { if (!/^(\+?966|0)?5\d{8}$/.test(phone)) errors.phone = 1; else phone = '+966' + phone.slice(-9); }
+  if (aud === 'ind') { if (/^(\+?966|0)?5\d{8}$/.test(phone)) phone = '+966' + phone.slice(-9); else if (!/^\+?\d{8,15}$/.test(phone)) errors.phone = 1; }
   if (!msg) errors.message = 1;
   const typeLabel = aud && TYPE_MAP[aud][clean(b.type)];
   if (!typeLabel) errors.type = 1;

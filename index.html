@@ -831,11 +831,15 @@ $('#bookmeet').addEventListener('click',e=>{e.currentTarget.href=bookUrl();track
 
 /* form */
 const form=$('#form');const t0=Date.now();
+/* phone: accept Arabic digits, Saudi local, or international with country code */
+const normPhone=v=>{v=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[\s\-().]/g,'').replace(/^00/,'+');
+if(/^(\+?966|0)?5\d{8}$/.test(v))return '+966'+v.slice(-9);return /^\+?\d{8,15}$/.test(v)?v:''};
 form.addEventListener('submit',async e=>{e.preventDefault();let ok=true;const ferr=$('#ferr');ferr.textContent='';
-form.querySelectorAll('[required]').forEach(i=>{const bad=i.type==='checkbox'?!i.checked:(!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))||(i.id==='ph'&&!/^(\+?966|0)?5\d{8}$/.test(i.value.replace(/[\s-]/g,''))));i.style.borderColor=bad?'#C0563B':'';i.setAttribute('aria-invalid',bad);if(bad)ok=false});
-if(!ok){ferr.textContent='فضلًا أكمل الحقول المطلوبة بشكل صحيح.';return}
+const MSG={fn:'الاسم',org:'اسم الجهة',ph:'رقم الجوال',em:'البريد الإلكتروني',msg:'تفاصيل الطلب',consent:'الموافقة على سياسة الخصوصية'},badList=[];
+form.querySelectorAll('[required]').forEach(i=>{const bad=i.type==='checkbox'?!i.checked:(!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()))||(i.id==='ph'&&!normPhone(i.value)));i.style.borderColor=bad?'#C0563B':'';i.setAttribute('aria-invalid',bad);if(bad){ok=false;badList.push(i)}});
+if(!ok){const ph=badList.find(i=>i.id==='ph'&&i.value.trim());ferr.textContent=ph&&badList.length===1?'رقم الجوال غير صحيح. اكتبه بهذا الشكل: 05XXXXXXXX، أو مع مفتاح الدولة مثل +20…':'فضلًا راجع: '+badList.map(i=>MSG[i.id]||'').filter(Boolean).join('، ')+'.';badList[0].focus();return}
 const a=$('#aud').value,btn=form.querySelector('button[type=submit]');btn.disabled=true;
-const data={audience:a,name:$('#fn').value.trim(),org:a==='ind'?'':$('#org').value.trim(),phone:a==='ind'?$('#ph').value.trim():'',email:$('#em').value.trim(),type:form.type.value,message:$('#msg').value.trim(),website:$('#hp').value,elapsed:Date.now()-t0,first_touch:first,last_touch:last,page:location.href};
+const data={audience:a,name:$('#fn').value.trim(),org:a==='ind'?'':$('#org').value.trim(),phone:a==='ind'?normPhone($('#ph').value):'',email:$('#em').value.trim(),type:form.type.value,message:$('#msg').value.trim(),website:$('#hp').value,elapsed:Date.now()-t0,first_touch:first,last_touch:last,page:location.href};
 try{const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
 if(!r.ok||!j.ok)throw new Error(j.error||'failed');
 track('form_submit_success',{audience:a,request_type:data.type,...utm});
