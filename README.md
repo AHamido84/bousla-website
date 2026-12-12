@@ -19,5 +19,12 @@
 ## Monday
 البورد 5108026540 — الجروبات: جهات `group_mm9rv1kx`، أفراد `group_mm9rz6b7`، ورش `group_mm9rfkgv`. كل طلب يرسل تنبيه Monday لـ 4 مستخدمين.
 
+## الصفحات الداخلية (SEO)
+صفحات الخدمات والمقالات و404 و`sitemap.xml` تتولد من `tools/build.py` (المحتوى في `tools/content_pages.py` و`tools/content_articles.py`):
+```
+python3 tools/build.py
+```
+ارفع ملفات HTML الناتجة مع التعديل. المقالات مسودات (`draft=True`): عليها `noindex` وخارج الـ sitemap لحد ما تتراجع؛ غيّرها لـ `False` وأعد التشغيل للنشر. لو عدّلت أسئلة الـ FAQ في `index.html` عدّل الـ JSON-LD في `<head>` بنفس النص.
+
 ## التتبع
-الأحداث تُدفع على `dataLayer` (form_submit_success, booking_click, individual_booking_click, cta_click, whatsapp_click). أضف كود GTM أو GA4 في `<head>` وهتشتغل تلقائيًا. مصدر الزيارة (UTM) يُحفظ 30 يوم ويتبعت مع كل طلب ومع رابط صفحة الحجز.
+الأحداث تُدفع على `dataLayer` (form_submit_success, booking_click, individual_booking_click, cta_click, whatsapp_click). أضف كود GTM أو GA4 في `<head>` وهتشتغل تلقائيًا (فيه بلوك GA4 جاهز متعلّق عليه `TODO: GA4 ID`). وكمان بتتبعت لـ Vercel Web Analytics بأسماء: `wa_click`, `email_click`, `form_submit`, `booking_click` (لازم تفعيل Web Analytics وSpeed Insights من لوحة Vercel، والأحداث المخصصة تحتاج خطة Pro). مصدر الزيارة (UTM) يُحفظ 30 يوم ويتبعت مع كل طلب ومع رابط صفحة الحجز.
