@@ -1,4 +1,22 @@
+# robots.txt — بوصلة الإنسان
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# زواحف البحث والذكاء الاصطناعي (مسموح لها صراحة)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 
