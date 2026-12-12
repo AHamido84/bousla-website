@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://bousla-website.vercel.app/sitemap.xml
+Sitemap: https://www.bawsalat-alinsansa.com/sitemap.xml
