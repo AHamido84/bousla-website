@@ -906,7 +906,7 @@ footer a:hover{color:var(--copper2)}
       <div class="ok" role="status" aria-live="polite"><div>
         <svg width="96" height="96" viewBox="0 0 96 96"><circle class="rg" cx="48" cy="48" r="44" fill="none" stroke="#B57A4A" stroke-width="3"/><path class="ck" d="M30 49 l12 12 l24 -26" fill="none" stroke="#1D3B42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>شكرًا لتواصلكم مع بوصلة الإنسان.</h3><p class="muted" id="okmsg">تم استلام طلبكم بنجاح، وسنتواصل معكم لمناقشة احتياجكم والخطوات القادمة.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="https://bosla-vert.vercel.app/" target="_blank" rel="noopener" class="btn btn-p" id="bookmeet">افتح صفحة الحجز الآن</a><button type="button" class="btn btn-g" id="again">إرسال طلب آخر</button></div></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="https://book.bawsalat-alinsansa.com/" target="_blank" rel="noopener" class="btn btn-p" id="bookmeet">افتح صفحة الحجز الآن</a><button type="button" class="btn btn-g" id="again">إرسال طلب آخر</button></div></div></div>
     </form>
   </div>
 </section>
@@ -1024,8 +1024,7 @@ $$('[data-aud]').forEach(a=>a.addEventListener('click',()=>setAud(a.dataset.aud,
 
 /* UTM capture (prototype) */
 /* ===== site config (edit here) ===== */
-const CFG={linkedin:'https://www.linkedin.com/in/khaled-alghamdi-46329a1b1',instagram:'https://www.instagram.com/khalidghamdi_sa',x:'https://x.com/kkgg07',tiktok:'https://www.tiktok.com/@kkgg_07',snapchat:'https://snapchat.com/t/vo88jW9f',booking:'https://bosla-vert.vercel.app/'};
-/* TODO: when book.bawsalat-alinsansa.com is attached to the booking Vercel project, change booking above and the #bookmeet href below to it */
+const CFG={linkedin:'https://www.linkedin.com/in/khaled-alghamdi-46329a1b1',instagram:'https://www.instagram.com/khalidghamdi_sa',x:'https://x.com/kkgg07',tiktok:'https://www.tiktok.com/@kkgg_07',snapchat:'https://snapchat.com/t/vo88jW9f',booking:'https://book.bawsalat-alinsansa.com/'};
 $$('[data-link]').forEach(a=>{const u=CFG[a.dataset.link];if(u)a.href=u;else a.style.display='none'});
 /* ===== tracking ===== */
 window.dataLayer=window.dataLayer||[];
