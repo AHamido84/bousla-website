@@ -187,7 +187,7 @@ def build_article(a):
     top = '\n<!-- DRAFT: needs owner review — noindex and excluded from sitemap until the owner approves -->' if a.get('draft') else ''
     out = head(a['title'], a['desc'], path, ld, noindex=a.get('draft', False), og_type='article', top_comment=top) + header() + hero(items, 'مقالات بوصلة الإنسان', a['h1'], a['answer'], None, ctas=False, extra=meta)
     body = a['body'] + '\n' + cta() + '\n' + (faq_html(a['faqs']) if a.get('faqs') else '') + '\n' + related(a['related'])
-    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{body}\n</article></div></section>\n</main>\n' + footer()
+    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{body}\n</article></div></section>\n</main>\n' + footer('birkman' in a['slug'])
     write('articles/' + a['slug'] + '.html', out)
 
 def build_articles_index():
