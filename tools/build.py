@@ -92,7 +92,7 @@ def footer():
   <img src="/a/logo_light.png" class="big" alt="" aria-hidden="true" width="520" height="143" loading="lazy" decoding="async">
   <div class="wrap">
     <div class="fgr">
-      <div><img src="/a/logo_light.png" class="fl" alt="بوصلة الإنسان" width="520" height="143" loading="lazy" decoding="async"><p style="font:700 22px var(--serif);color:#EDEBE3;margin-bottom:6px">نكتشف الإمكانات.. ونرسم مسارات التطوير.</p><p>حلول استشارية في التقييم السلوكي والتطوير المهني والقيادي للأفراد والجهات.</p></div>
+      <div><img src="/a/logo_light.png" class="fl" alt="بوصلة الإنسان" width="520" height="143" loading="lazy" decoding="async"><p style="font:700 22px var(--serif);color:#EDEBE3;margin-bottom:6px">نكتشف الإمكانات.. ونرسم مسارات التطوير.</p><p>بوصلة الإنسان (Human Compass) — مقاييس بيركمان والتطوير المهني والقيادي في السعودية</p></div>
       {quick}
       <div><h4>تابعونا</h4>{SOC}</div>
     </div>
