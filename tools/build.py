@@ -11,7 +11,7 @@ from content_pages import PAGES
 from content_articles import ARTICLES, ARTICLES_INDEX
 
 B = 'https://www.bawsalat-alinsansa.com'
-TODAY = '2026-12-12'
+TODAY = '2026-12-20'
 ORG = {'@id': B + '/#org'}
 WA = 'https://wa.me/966590555525'
 ANALYTICS = True
@@ -86,7 +86,9 @@ WA_ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><
 def footer_services_col(prefix=''):
     return '<div><h4>خدماتنا</h4><ul>' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES) + '</ul></div>'
 
-def footer():
+TM = '<p class="tm" style="font-size:12px;opacity:.75;margin-top:12px">Birkman® علامة تجارية مسجلة لشركة Birkman International, Inc.</p>'
+
+def footer(tm=False):
     quick = '<div><h4>روابط سريعة</h4><ul><li><a href="/#about">عن بوصلة الإنسان</a></li><li><a href="/#solutions">حلول الجهات</a></li><li><a href="/#individuals">خدمات الأفراد</a></li><li><a href="/#workshops">الورش والشراكات</a></li><li><a href="/#contact">تواصل معنا</a></li><li><a href="/privacy">سياسة الخصوصية</a></li></ul></div>'
     return f'''<footer>
   <img src="/a/logo_light.png" class="big" alt="" aria-hidden="true" width="520" height="143" loading="lazy" decoding="async">
@@ -96,7 +98,7 @@ def footer():
       {quick}
       <div><h4>تابعونا</h4>{SOC}</div>
     </div>
-    <div class="copy"><span>جميع الحقوق محفوظة لبوصلة الإنسان © <span id="cy">2026</span></span><a href="/privacy">سياسة الخصوصية</a></div>
+    <div class="copy"><span>جميع الحقوق محفوظة لبوصلة الإنسان © <span id="cy">2026</span></span><a href="/privacy">سياسة الخصوصية</a></div>{TM if tm else ''}
   </div>
 </footer>
 <a href="{WA}" target="_blank" rel="noopener" class="wa" aria-label="واتساب">{WA_ICON}</a>
@@ -119,8 +121,13 @@ def faq_html(faqs, title='أسئلة شائعة'):
     items = ''.join(f'<div class="fq{" open" if i == 0 else ""}"><button aria-expanded="{"true" if i == 0 else "false"}">{q}<i></i></button><div class="a"><div><p>{a}</p></div></div></div>' for i, (q, a) in enumerate(faqs))
     return f'<section class="faqblock" id="faq"><h2>{title}</h2><!-- FAQ text must stay identical to the FAQPage JSON-LD in <head> -->{items}</section>'
 
+def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<!--.*?-->|<[^>]+>', '', s)).strip()
+
+def qa_html(qa):
+    # Question-style H2 sections. Their text is mirrored word-for-word into the FAQPage JSON-LD.
+    return '\n'.join(f'<h2>{q}</h2>\n<p>{a}</p>' for q, a in qa)
+
 def faq_ld(faqs, path):
-    strip = lambda s: re.sub(r'<[^>]+>', '', s)
     return {'@type': 'FAQPage', '@id': B + path + '#faq', 'inLanguage': 'ar', 'mainEntity': [{'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in faqs]}
 
 def cta(title='ابدأ بلقاء تعريفي مجاني', text='30 دقيقة للتعرّف على احتياجك والإجابة عن استفساراتك، بدون أي التزام.'):
@@ -154,17 +161,19 @@ def build_page(p):
     items = [('/', 'الرئيسية'), (None, p['crumb'])]
     ld = [crumbs_ld(items, path), faq_ld(p['faqs'], path),
           {'@type': 'WebPage', '@id': B + path + '#webpage', 'url': B + path, 'name': p['title'], 'description': p['desc'], 'inLanguage': 'ar', 'isPartOf': {'@id': B + '/#website'}, 'breadcrumb': {'@id': B + path + '#breadcrumb'}}]
+    if p.get('qa'): ld[1]['mainEntity'] = faq_ld(p['qa'] + p['faqs'], path)['mainEntity']
     if p.get('person'):
         ld.append(p['person'])
         ld[-2]['mainEntity'] = {'@id': B + '/#khaled'}
         ld[-2]['@type'] = 'ProfilePage'
     else:
         svc = {'@type': 'Service', '@id': B + path + '#service', 'name': p['service'], 'serviceType': p.get('service_type', p['service']), 'description': re.sub(r'<[^>]+>', '', p['answer']), 'url': B + path, 'provider': ORG, 'areaServed': {'@type': 'Country', 'name': 'المملكة العربية السعودية'}, 'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': B + '/#contact'}, 'inLanguage': 'ar'}
+        if p.get('service_alt'): svc['alternateName'] = p['service_alt']
         if p.get('audience'): svc['audience'] = {'@type': 'Audience', 'audienceType': p['audience']}
         ld.append(svc)
     img = p.get('img')
     out = head(p['title'], p['desc'], path, ld) + header() + hero(items, p['kicker'], p['h1'], p['answer'], img, extra=p.get('hero_extra', ''))
-    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{p["body"]}\n{cta(*p.get("cta", ()))}\n{faq_html(p["faqs"])}\n{related(p["related"])}\n</article></div></section>\n</main>\n' + footer()
+    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{p["body"].replace("{{QA}}", qa_html(p.get("qa", [])))}\n{cta(*p.get("cta", ()))}\n{faq_html(p["faqs"])}\n{related(p["related"])}\n</article></div></section>\n</main>\n' + footer(p.get('tm', p['slug'].startswith('birkman')))
     write(p['slug'] + '.html', out)
 
 def build_article(a):
