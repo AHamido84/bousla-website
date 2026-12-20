@@ -213,8 +213,99 @@ def build_404():
 ''' + footer()
     write('404.html', out)
 
+EN = dict(
+ title='Birkman Assessment in Saudi Arabia | Human Compass',
+ desc='Human Compass (بوصلة الإنسان) offers the Birkman assessment, results debriefs and leadership development for teams and individuals in Saudi Arabia.',
+ h1='Birkman Assessment and Leadership Development in Saudi Arabia | Human Compass',
+ answer='Human Compass (Bawsalat Al-Insan, بوصلة الإنسان) is a Saudi consultancy that uses the Birkman Method to help organizations and individuals understand interests, usual behavior, needs and stress behavior. We run Birkman assessments, results debriefs, leadership development and team workshops for HR teams, leadership teams, government entities and universities across Saudi Arabia.',
+ faqs=[
+  ('Do you deliver sessions in English?','Sessions, debriefs and workshops are delivered in Arabic. English-speaking HR teams and decision makers are welcome to contact us to discuss a project.'),
+  ('Is Human Compass the official Birkman website?','No. Human Compass is an independent Saudi consultancy that uses the Birkman Method in its services. Birkman® is a registered trademark of Birkman International, Inc.'),
+  ('How do we start?','Book a free 30-minute introductory call through the contact form or WhatsApp. We learn about your goals and explain how the assessment works.'),
+ ],
+)
+
+def build_en():
+    path = '/en'
+    items = [('/', 'Home'), (None, 'English')]
+    ld = [{'@type': 'BreadcrumbList', '@id': B + path + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': B + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'English', 'item': B + path}]},
+          {'@type': 'FAQPage', '@id': B + path + '#faq', 'inLanguage': 'en', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in EN['faqs']]},
+          {'@type': 'WebPage', '@id': B + path + '#webpage', 'url': B + path, 'name': EN['title'], 'description': EN['desc'], 'inLanguage': 'en', 'isPartOf': {'@id': B + '/#website'}, 'about': ORG, 'breadcrumb': {'@id': B + path + '#breadcrumb'}},
+          {'@type': 'Service', '@id': B + path + '#service', 'name': 'Birkman assessment and leadership development', 'alternateName': ['Birkman Method', 'Birkman test', 'Birkman debrief'], 'serviceType': 'Birkman assessment', 'description': EN['answer'], 'url': B + path, 'provider': ORG, 'areaServed': {'@type': 'Country', 'name': 'Saudi Arabia'}, 'availableLanguage': 'ar', 'inLanguage': 'en'}]
+    h = head(EN['title'], EN['desc'], path, ld)
+    h = h.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">').replace('<meta property="og:locale" content="ar_SA">', '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">').replace('<meta property="og:site_name" content="بوصلة الإنسان">', '<meta property="og:site_name" content="Human Compass">')
+    h = h.replace('<link rel="canonical"', HREFLANG + '\n<link rel="canonical"')
+    nav = [('/', 'العربية'), ('/birkman', 'Birkman'), ('/khaled-alghamdi', 'Founder'), ('/#contact', 'Contact')]
+    LA = ' lang="ar"'
+    li = ''.join(f'<li><a href="{u}"{LA if u == "/" else ""}>{t}</a></li>' for u, t in nav)
+    hdr = f"""<header id="hdr">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="Human Compass"><img src="/a/logo_full.png" alt="Human Compass (بوصلة الإنسان) logo" width="520" height="143"></a>
+    <ul class="links">{li}</ul>
+    <a href="/#contact" class="btn btn-p">Contact us</a>
+    <button class="burger" id="bg" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="dr" aria-label="Menu">{''.join(f'<a href="{u}">{t}</a>' for u, t in nav)}</nav>
+"""
+    crumbs_html = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/" lang="ar">الرئيسية</a></li><li aria-current="page">English</li></ol></nav>'
+    faqs = ''.join(f'<div class="fq{" open" if i == 0 else ""}"><button aria-expanded="{"true" if i == 0 else "false"}">{q}<i></i></button><div class="a"><div><p>{a}</p></div></div></div>' for i, (q, a) in enumerate(EN['faqs']))
+    body = f"""<main>
+<section class="phero"><div class="wrap phgrid"><div>
+{crumbs_html}
+<span class="kicker">Human Compass · بوصلة الإنسان</span>
+<h1>{EN['h1']}</h1>
+<p class="answer">{EN['answer']}</p>
+<div class="ctas"><a href="/#contact" class="btn btn-p">Book a free 30-minute intro call</a><a href="{WA}" target="_blank" rel="noopener" class="btn btn-g">WhatsApp</a></div>
+</div><div class="art"><img src="/a/head.webp" alt="Illustration of a human head representing the Birkman behavioral assessment" width="295" height="329" fetchpriority="high"></div></div></section>
+<section class="pbody"><div class="wrap"><article class="prose">
+<h2>What we offer</h2>
+<h3>Birkman assessment for organizations and teams</h3>
+<p>We apply the Birkman Method to leaders, teams and employees to understand differences in interests, usual behavior, needs and stress behavior. Results become reports, debrief sessions and development priorities that improve team communication and leadership development. Birkman is used as one input, never as the sole basis for a hiring decision. <a href="/birkman-for-organizations" lang="ar">Details in Arabic</a>.</p>
+<h3>Behavioral assessment for leadership teams</h3>
+<p>A consulting engagement in five stages: understanding the need, behavioral assessment, analysis, results reading, and development priorities for leaders and teams. <a href="/leadership-assessment" lang="ar">Details in Arabic</a>.</p>
+<h3>Birkman debrief for individuals</h3>
+<p>A free 30-minute intro call, then the online Birkman questionnaire, then a 90-minute results session that links your report to your career and goals. <a href="/birkman-results-session" lang="ar">Details in Arabic</a>.</p>
+<h3>Leadership development and workshops</h3>
+<p>Leadership coaching, future-leaders programs, Birkman team workshops, volunteer team leader workshops, and career guidance programs for high schools. <a href="/workshops" lang="ar">Details in Arabic</a>.</p>
+
+<h2>How we work</h2>
+<ol>
+<li><b>Intro call:</b> a free 30-minute call to understand your goals.</li>
+<li><b>Assessment:</b> participants complete the Birkman questionnaire online.</li>
+<li><b>Results reading:</b> individual or group debrief sessions.</li>
+<li><b>Development priorities:</b> practical recommendations linked to your work context.</li>
+</ol>
+<p>Sessions and workshops are delivered remotely or in person within Saudi Arabia. All sessions are delivered in Arabic. <!-- OPTIONAL: add English sessions if offered --></p>
+
+<h2>Founder</h2>
+<p>Human Compass was founded by <a href="/khaled-alghamdi">Khaled Alghamdi</a>, a behavioral and career assessment consultant and leadership and career coach. His experience includes the Birkman Method, Gallup CliftonStrengths, career and leadership coaching, and LMI leadership development programs.</p>
+
+<h2>Organizations we have worked with</h2>
+<p>King Khalid University, Princess Nourah bint Abdulrahman University, and the King Abdulaziz Center for National Dialogue.</p>
+
+<div class="cta-band"><div><h2>Start with a free intro call</h2><p>30 minutes to understand your needs and answer your questions, with no commitment. You can also email <a href="mailto:info@bawsalat-alinsansa.com">info@bawsalat-alinsansa.com</a>.</p></div><div class="btns"><a href="/#contact" class="btn btn-p">Contact form</a><a href="{WA}" target="_blank" rel="noopener" class="btn btn-g">WhatsApp</a></div></div>
+<section class="faqblock" id="faq"><h2>Frequently asked questions</h2><!-- FAQ text must stay identical to the FAQPage JSON-LD in <head> -->{faqs}</section>
+</article></div></section>
+</main>
+"""
+    foot = f"""<footer>
+  <div class="wrap">
+    <div class="copy"><span>© <span id="cy">2026</span> Human Compass (بوصلة الإنسان) — Birkman assessments and career and leadership development in Saudi Arabia</span><a href="/privacy" lang="ar">سياسة الخصوصية</a></div>
+    <p class="tm" style="font-size:12px;opacity:.75;margin-top:12px">Birkman® is a registered trademark of Birkman International, Inc.</p>
+  </div>
+</footer>
+<a href="{WA}" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp">{WA_ICON}</a>
+<script src="/a/site.js" defer></script>
+</body>
+</html>
+"""
+    write('en.html', h + hdr + body + foot)
+
+HREFLANG = f'<link rel="alternate" hreflang="ar" href="{B}/">\n<link rel="alternate" hreflang="en" href="{B}/en">\n<link rel="alternate" hreflang="x-default" href="{B}/">'
+
 def build_sitemap():
-    urls = [('/', TODAY), ('/privacy', TODAY)] + [('/' + p['slug'], TODAY) for p in PAGES]
+    urls = [('/', TODAY), ('/en', TODAY), ('/privacy', TODAY)] + [('/' + p['slug'], TODAY) for p in PAGES]
     pub = [a for a in ARTICLES if not a.get('draft')]
     if pub:
         urls.append(('/articles', TODAY))
@@ -228,4 +319,5 @@ if __name__ == '__main__':
     for p in PAGES: build_page(p)
     for a in ARTICLES: build_article(a)
     if ARTICLES: build_articles_index()
+    build_en()
     build_sitemap()
