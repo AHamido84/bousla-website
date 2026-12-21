@@ -87,9 +87,10 @@ def footer_services_col(prefix=''):
     return '<div><h4>خدماتنا</h4><ul>' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES) + '</ul></div>'
 
 TM = '<p class="tm" style="font-size:12px;opacity:.75;margin-top:12px">Birkman® علامة تجارية مسجلة لشركة Birkman International, Inc.</p>'
+TM_GALLUP = '<p class="tm" style="font-size:12px;opacity:.75;margin-top:4px">Gallup® و CliftonStrengths® علامتان تجاريتان مسجلتان لشركة Gallup, Inc.</p>'
 
-def footer(tm=False):
-    quick = '<div><h4>روابط سريعة</h4><ul><li><a href="/#about">عن بوصلة الإنسان</a></li><li><a href="/#solutions">حلول الجهات</a></li><li><a href="/#individuals">خدمات الأفراد</a></li><li><a href="/#workshops">الورش والشراكات</a></li><li><a href="/#contact">تواصل معنا</a></li><li><a href="/privacy">سياسة الخصوصية</a></li></ul></div>'
+def footer(tm=False, tm_gallup=False):
+    quick = '<div><h4>روابط سريعة</h4><ul><li><a href="/#about">عن بوصلة الإنسان</a></li><li><a href="/#solutions">حلول الجهات</a></li><li><a href="/#individuals">خدمات الأفراد</a></li><li><a href="/#workshops">الورش والشراكات</a></li><li><a href="/#contact">تواصل معنا</a></li><li><a href="/gallup">مقياس جالوب لنقاط القوة</a></li><li><a href="/privacy">سياسة الخصوصية</a></li></ul></div>'
     return f'''<footer>
   <img src="/a/logo_light.png" class="big" alt="" aria-hidden="true" width="520" height="143" loading="lazy" decoding="async">
   <div class="wrap">
@@ -98,7 +99,7 @@ def footer(tm=False):
       {quick}
       <div><h4>تابعونا</h4>{SOC}</div>
     </div>
-    <div class="copy"><span>جميع الحقوق محفوظة لبوصلة الإنسان © <span id="cy">2026</span></span><a href="/privacy">سياسة الخصوصية</a></div>{TM if tm else ''}
+    <div class="copy"><span>جميع الحقوق محفوظة لبوصلة الإنسان © <span id="cy">2026</span></span><a href="/privacy">سياسة الخصوصية</a></div>{TM if tm else ''}{TM_GALLUP if tm_gallup else ''}
   </div>
 </footer>
 <a href="{WA}" target="_blank" rel="noopener" class="wa" aria-label="واتساب">{WA_ICON}</a>
@@ -161,11 +162,14 @@ def build_page(p):
     items = [('/', 'الرئيسية'), (None, p['crumb'])]
     ld = [crumbs_ld(items, path), faq_ld(p['faqs'], path),
           {'@type': 'WebPage', '@id': B + path + '#webpage', 'url': B + path, 'name': p['title'], 'description': p['desc'], 'inLanguage': 'ar', 'isPartOf': {'@id': B + '/#website'}, 'breadcrumb': {'@id': B + path + '#breadcrumb'}}]
+    if p.get('about'): ld[2]['about'] = p['about']
     if p.get('qa'): ld[1]['mainEntity'] = faq_ld(p['qa'] + p['faqs'], path)['mainEntity']
     if p.get('person'):
         ld.append(p['person'])
         ld[-2]['mainEntity'] = {'@id': B + '/#khaled'}
         ld[-2]['@type'] = 'ProfilePage'
+    elif p.get('no_service'):
+        pass  # informational page: WebPage + BreadcrumbList + FAQPage only
     else:
         svc = {'@type': 'Service', '@id': B + path + '#service', 'name': p['service'], 'serviceType': p.get('service_type', p['service']), 'description': re.sub(r'<[^>]+>', '', p['answer']), 'url': B + path, 'provider': ORG, 'areaServed': {'@type': 'Country', 'name': 'المملكة العربية السعودية'}, 'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': B + '/#contact'}, 'inLanguage': 'ar'}
         if p.get('service_alt'): svc['alternateName'] = p['service_alt']
@@ -173,7 +177,7 @@ def build_page(p):
         ld.append(svc)
     img = p.get('img')
     out = head(p['title'], p['desc'], path, ld) + header() + hero(items, p['kicker'], p['h1'], p['answer'], img, extra=p.get('hero_extra', ''))
-    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{p["body"].replace("{{QA}}", qa_html(p.get("qa", [])))}\n{cta(*p.get("cta", ()))}\n{faq_html(p["faqs"])}\n{related(p["related"])}\n</article></div></section>\n</main>\n' + footer(p.get('tm', p['slug'].startswith('birkman')))
+    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{p["body"].replace("{{QA}}", qa_html(p.get("qa", [])))}\n{cta(*p.get("cta", ()))}\n{faq_html(p["faqs"])}\n{related(p["related"])}\n</article></div></section>\n</main>\n' + footer(p.get('tm', p['slug'].startswith('birkman')), p.get('tm_gallup', False))
     write(p['slug'] + '.html', out)
 
 def build_article(a):
@@ -187,7 +191,7 @@ def build_article(a):
     top = '\n<!-- DRAFT: needs owner review — noindex and excluded from sitemap until the owner approves -->' if a.get('draft') else ''
     out = head(a['title'], a['desc'], path, ld, noindex=a.get('draft', False), og_type='article', top_comment=top) + header() + hero(items, 'مقالات بوصلة الإنسان', a['h1'], a['answer'], None, ctas=False, extra=meta)
     body = a['body'] + '\n' + cta() + '\n' + (faq_html(a['faqs']) if a.get('faqs') else '') + '\n' + related(a['related'])
-    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{body}\n</article></div></section>\n</main>\n' + footer('birkman' in a['slug'])
+    out += f'<section class="pbody"><div class="wrap"><article class="prose">\n{body}\n</article></div></section>\n</main>\n' + footer('birkman' in a['slug'], 'gallup' in a['slug'])
     write('articles/' + a['slug'] + '.html', out)
 
 def build_articles_index():
