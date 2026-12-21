@@ -11,7 +11,7 @@ from content_pages import PAGES
 from content_articles import ARTICLES, ARTICLES_INDEX
 
 B = 'https://www.bawsalat-alinsansa.com'
-TODAY = '2026-12-20'
+TODAY = '2026-12-21'
 ORG = {'@id': B + '/#org'}
 WA = 'https://wa.me/966590555525'
 ANALYTICS = True
