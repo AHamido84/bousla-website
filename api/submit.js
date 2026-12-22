@@ -14,7 +14,7 @@ const TYPE_MAP = {
   ind: { 'اللقاء التعريفي المجاني (30 دقيقة)': 'لقاء تعريفي مجاني (فرد)', 'التقييم السلوكي + جلسة قراءة النتائج': 'تقييم + جلسة قراءة (فرد)', 'استفسار آخر': 'استفسار فرد' },
   ws: { 'تطوير القيادات': 'ورشة: تطوير القيادات', 'تطوير قادة الفرق التطوعية': 'ورشة: قادة الفرق التطوعية', 'التوجيه المهني لطلاب الثانوي': 'ورشة: التوجيه المهني' },
 };
-const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
+const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'color_mma9j1z3', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
 
 const clean = (v, n = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
 const hits = new Map();
@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
   const cols = {
     [COL.person]: name,
     [COL.email]: { email, text: email },
-    [COL.source]: { labels: [SOURCES[aud]] },
+    [COL.source]: { label: SOURCES[aud] },
     [COL.status]: { label: NEW_STATUS },
     [COL.type]: { label: typeLabel },
     [COL.utm]: utmStr,
