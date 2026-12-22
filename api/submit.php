@@ -7,7 +7,9 @@ $cfgFile = __DIR__ . '/../../private/config.php';
 $cfg = file_exists($cfgFile) ? include $cfgFile : [];
 $TOKEN = $cfg['MONDAY_TOKEN'] ?? getenv('MONDAY_TOKEN');
 $BOARD = 5108026540; $APIV = '2026-10';
-$GROUPS = ['org'=>'group_mm9rv1kx','ind'=>'group_mm9rz6b7','ws'=>'group_mm9rfkgv'];
+// Board groups follow the lead's status: new leads land in the "new" group, the lead type goes into the source column.
+$NEW_GROUP = 'group_mm9ef3ce'; $NEW_STATUS = 'جديد';
+$SOURCES = ['org'=>'الموقع — جهات','ind'=>'الموقع — أفراد','ws'=>'الموقع — ورش'];
 $AUDL = ['org'=>'جهة','ind'=>'فرد','ws'=>'استضافة ورشة'];
 $NOTIFY = $cfg['NOTIFY_USERS'] ?? [79792126,115275119,120406950,122266775];
 $TYPES = [
@@ -45,7 +47,7 @@ $utm = !empty($lt['utm_source']) ? implode(' / ', array_filter([c($lt['utm_sourc
 $fmt=function($t){ $o=[]; foreach(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','referrer','landing'] as $k) if(!empty($t[$k])) $o[]="$k: ".c($t[$k],200); return $o?implode(' | ',$o):'—'; };
 $dt = new DateTime('now', new DateTimeZone('Asia/Riyadh'));
 $notes = implode("\n", [$msg,'',"نوع الزائر: {$AUDL[$aud]}","الطلب: ".c($b['type']),"آخر مصدر: ".$fmt($lt),"أول مصدر: ".$fmt($ft),"الصفحة: ".c($b['page']??'',300),"التاريخ: ".$dt->format('Y-m-d H:i')." (الرياض)"]);
-$cols = ['text_mm961w74'=>$name,'email_mm96wbf5'=>['email'=>$email,'text'=>$email],'dropdown_mm96cgte'=>['labels'=>['الموقع الإلكتروني']],'color_mm9rajhq'=>['label'=>$typeLabel],'text_mm9rn6wr'=>$utm,'long_text_mm96yvmy'=>['text'=>$notes]];
+$cols = ['text_mm961w74'=>$name,'email_mm96wbf5'=>['email'=>$email,'text'=>$email],'dropdown_mm96cgte'=>['labels'=>[$SOURCES[$aud]]],'color_mm9644nh'=>['label'=>$NEW_STATUS],'color_mm9rajhq'=>['label'=>$typeLabel],'text_mm9rn6wr'=>$utm,'long_text_mm96yvmy'=>['text'=>$notes]];
 if($phone) $cols['text_mm969rgh']=$phone;
 
 function monday($q,$v,$TOKEN,$APIV){
@@ -56,8 +58,8 @@ function monday($q,$v,$TOKEN,$APIV){
   return $j['data'];
 }
 try{
-  $d = monday('mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c){id}}',
-    ['b'=>$BOARD,'g'=>$GROUPS[$aud],'n'=>$aud==='ind'?$name:$org,'c'=>json_encode($cols,JSON_UNESCAPED_UNICODE)],$TOKEN,$APIV);
+  $d = monday('mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c,create_labels_if_missing:true){id}}',
+    ['b'=>$BOARD,'g'=>$NEW_GROUP,'n'=>$aud==='ind'?$name:$org,'c'=>json_encode($cols,JSON_UNESCAPED_UNICODE)],$TOKEN,$APIV);
   $id=$d['create_item']['id'];
   $text="طلب جديد من الموقع — {$AUDL[$aud]}: $typeLabel — $name".($org?" / $org":'')." — المصدر: $utm";
   foreach($NOTIFY as $u){ try{ monday('mutation($u:ID!,$t:ID!,$x:String!){create_notification(user_id:$u,target_id:$t,text:$x,target_type:Project){text}}',['u'=>$u,'t'=>$id,'x'=>$text],$TOKEN,$APIV);}catch(Exception $e){} }
