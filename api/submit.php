@@ -47,7 +47,7 @@ $utm = !empty($lt['utm_source']) ? implode(' / ', array_filter([c($lt['utm_sourc
 $fmt=function($t){ $o=[]; foreach(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','referrer','landing'] as $k) if(!empty($t[$k])) $o[]="$k: ".c($t[$k],200); return $o?implode(' | ',$o):'—'; };
 $dt = new DateTime('now', new DateTimeZone('Asia/Riyadh'));
 $notes = implode("\n", [$msg,'',"نوع الزائر: {$AUDL[$aud]}","الطلب: ".c($b['type']),"آخر مصدر: ".$fmt($lt),"أول مصدر: ".$fmt($ft),"الصفحة: ".c($b['page']??'',300),"التاريخ: ".$dt->format('Y-m-d H:i')." (الرياض)"]);
-$cols = ['text_mm961w74'=>$name,'email_mm96wbf5'=>['email'=>$email,'text'=>$email],'dropdown_mm96cgte'=>['labels'=>[$SOURCES[$aud]]],'color_mm9644nh'=>['label'=>$NEW_STATUS],'color_mm9rajhq'=>['label'=>$typeLabel],'text_mm9rn6wr'=>$utm,'long_text_mm96yvmy'=>['text'=>$notes]];
+$cols = ['text_mm961w74'=>$name,'email_mm96wbf5'=>['email'=>$email,'text'=>$email],'color_mma9j1z3'=>['label'=>$SOURCES[$aud]],'color_mm9644nh'=>['label'=>$NEW_STATUS],'color_mm9rajhq'=>['label'=>$typeLabel],'text_mm9rn6wr'=>$utm,'long_text_mm96yvmy'=>['text'=>$notes]];
 if($phone) $cols['text_mm969rgh']=$phone;
 
 function monday($q,$v,$TOKEN,$APIV){
