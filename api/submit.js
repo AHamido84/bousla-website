@@ -3,7 +3,10 @@
 // Same contract as api/submit.php (used on Hostinger).
 const BOARD_ID = 5108026540;
 const API_VERSION = '2026-10';
-const GROUPS = { org: 'group_mm9rv1kx', ind: 'group_mm9rz6b7', ws: 'group_mm9rfkgv' };
+// Board groups follow the lead's status, so every new lead lands in the "new" group; the lead type goes into the source column.
+const NEW_GROUP = 'group_mm9ef3ce';
+const NEW_STATUS = 'جديد';
+const SOURCES = { org: 'الموقع — جهات', ind: 'الموقع — أفراد', ws: 'الموقع — ورش' };
 const AUD_LABEL = { org: 'جهة', ind: 'فرد', ws: 'استضافة ورشة' };
 const NOTIFY_USERS = [79792126, 115275119, 120406950, 122266775];
 const TYPE_MAP = {
@@ -11,7 +14,7 @@ const TYPE_MAP = {
   ind: { 'اللقاء التعريفي المجاني (30 دقيقة)': 'لقاء تعريفي مجاني (فرد)', 'التقييم السلوكي + جلسة قراءة النتائج': 'تقييم + جلسة قراءة (فرد)', 'استفسار آخر': 'استفسار فرد' },
   ws: { 'تطوير القيادات': 'ورشة: تطوير القيادات', 'تطوير قادة الفرق التطوعية': 'ورشة: قادة الفرق التطوعية', 'التوجيه المهني لطلاب الثانوي': 'ورشة: التوجيه المهني' },
 };
-const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
+const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
 
 const clean = (v, n = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
 const hits = new Map();
@@ -71,7 +74,8 @@ module.exports = async (req, res) => {
   const cols = {
     [COL.person]: name,
     [COL.email]: { email, text: email },
-    [COL.source]: { labels: ['الموقع الإلكتروني'] },
+    [COL.source]: { labels: [SOURCES[aud]] },
+    [COL.status]: { label: NEW_STATUS },
     [COL.type]: { label: typeLabel },
     [COL.utm]: utmStr,
     [COL.notes]: { text: notes },
@@ -80,8 +84,8 @@ module.exports = async (req, res) => {
 
   try {
     const d = await monday(
-      `mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c){id}}`,
-      { b: BOARD_ID, g: GROUPS[aud], n: aud === 'ind' ? name : org, c: JSON.stringify(cols) });
+      `mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c,create_labels_if_missing:true){id}}`,
+      { b: BOARD_ID, g: NEW_GROUP, n: aud === 'ind' ? name : org, c: JSON.stringify(cols) });
     const id = d.create_item.id;
     const text = `طلب جديد من الموقع — ${AUD_LABEL[aud]}: ${typeLabel} — ${name}${org ? ' / ' + org : ''} — المصدر: ${utmStr}`;
     await Promise.allSettled(NOTIFY_USERS.map(u => monday(
