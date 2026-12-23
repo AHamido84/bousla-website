@@ -90,7 +90,7 @@ TM = '<p class="tm" style="font-size:12px;opacity:.75;margin-top:12px">Birkman®
 TM_GALLUP = '<p class="tm" style="font-size:12px;opacity:.75;margin-top:4px">Gallup® و CliftonStrengths® علامتان تجاريتان مسجلتان لشركة Gallup, Inc.</p>'
 
 def footer(tm=False, tm_gallup=False):
-    quick = '<div><h4>روابط سريعة</h4><ul><li><a href="/#about">عن بوصلة الإنسان</a></li><li><a href="/#solutions">حلول الجهات</a></li><li><a href="/#individuals">خدمات الأفراد</a></li><li><a href="/#workshops">الورش والشراكات</a></li><li><a href="/#contact">تواصل معنا</a></li><li><a href="/gallup">مقياس جالوب لنقاط القوة</a></li><li><a href="/privacy">سياسة الخصوصية</a></li></ul></div>'
+    quick = '<div><h4>روابط سريعة</h4><ul><li><a href="/#about">عن بوصلة الإنسان</a></li><li><a href="/#solutions">حلول الجهات</a></li><li><a href="/#individuals">خدمات الأفراد</a></li><li><a href="/#workshops">الورش والشراكات</a></li><li><a href="/#contact">تواصل معنا</a></li><li><a href="https://business.bawsalat-alinsansa.com/">الشركات والموارد البشرية</a></li><li><a href="https://students.bawsalat-alinsansa.com/">الطلاب والمدارس</a></li><li><a href="/gallup">مقياس جالوب لنقاط القوة</a></li><li><a href="/privacy">سياسة الخصوصية</a></li></ul></div>'
     return f'''<footer>
   <img src="/a/logo_light.png" class="big" alt="" aria-hidden="true" width="520" height="143" loading="lazy" decoding="async">
   <div class="wrap">
