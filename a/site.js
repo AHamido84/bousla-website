@@ -1,6 +1,6 @@
 /* Shared behaviour for inner pages: drawer, FAQ accordion, reveal, social links, analytics events. */
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const CFG={linkedin:'https://www.linkedin.com/in/khaled-alghamdi-46329a1b1',instagram:'https://www.instagram.com/khalidghamdi_sa',x:'https://x.com/kkgg07',tiktok:'https://www.tiktok.com/@kkgg_07',snapchat:'https://snapchat.com/t/vo88jW9f'};
+const CFG={linkedin:'https://www.linkedin.com/in/khaled-alghamdi-46329a1b1',instagram:'https://www.instagram.com/khalidghamdi_sa',x:'https://x.com/khalidghamdi_sa',tiktok:'https://www.tiktok.com/@khalidghamdi_sa',snapchat:'https://www.snapchat.com/@kkgg_07'};
 $$('[data-link]').forEach(a=>{const u=CFG[a.dataset.link];if(u)a.href=u;else a.style.display='none'});
 const bg=$('#bg'),dr=$('#dr');if(bg&&dr){bg.addEventListener('click',()=>dr.classList.toggle('open'));$$('#dr a').forEach(a=>a.addEventListener('click',()=>dr.classList.remove('open')))}
 $$('.fq button').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=!f.classList.contains('open');$$('.fq').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(o){f.classList.add('open');b.setAttribute('aria-expanded','true')}}));
