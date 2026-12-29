@@ -503,7 +503,7 @@ img=('/a/khaled.webp', 'خالد الغامدي، مؤسس بوصلة الإنس
 person={'@type':'Person','@id':B+'/#khaled','name':'خالد الغامدي','alternateName':['Khaled Alghamdi','Khalid Alghamdi'],'url':B+'/khaled-alghamdi',
  'jobTitle':'مؤسس بوصلة الإنسان، مستشار مقاييس سلوكية ومهنية وكوتش قيادي','image':B+'/a/khaled.webp',
  'worksFor':{'@id':B+'/#org'},'knowsAbout':['مقياس بيركمان','Birkman Method','مقياس جالوب','جالوب','اختبار نقاط القوة','Gallup CliftonStrengths','الكوتشنج القيادي','الكوتشنج المهني','الكوتشينج','برامج إل إم آي (LMI) للتطوير القيادي','LMI','التدريب والتطوير المهني'],
- 'sameAs':['https://www.linkedin.com/in/khaled-alghamdi-46329a1b1','https://x.com/kkgg07','https://www.instagram.com/khalidghamdi_sa']},
+ 'sameAs':['https://www.linkedin.com/in/khaled-alghamdi-46329a1b1','https://x.com/khalidghamdi_sa','https://www.instagram.com/khalidghamdi_sa']},
 cta=('تحدّث مع خالد الغامدي','ابدأ بلقاء تعريفي مجاني مدته 30 دقيقة.'),
 body='''
 <h2>من هو خالد الغامدي؟</h2>
@@ -553,7 +553,7 @@ body='''
 <p>يكتب خالد الغامدي في <a href="/articles">مقالات بوصلة الإنسان</a> عن التقييم السلوكي ومقياس بيركمان والتطوير المهني والقيادي.</p>
 
 <h2>تواصل مع خالد الغامدي</h2>
-<p>يمكنك التعرّف على مسيرته المهنية عبر <a href="https://www.linkedin.com/in/khaled-alghamdi-46329a1b1" target="_blank" rel="noopener">LinkedIn</a>، أو متابعته على <a href="https://x.com/kkgg07" target="_blank" rel="noopener">X</a> و<a href="https://www.instagram.com/khalidghamdi_sa" target="_blank" rel="noopener">Instagram</a>، أو التواصل المباشر عبر البريد <a href="mailto:info@bawsalat-alinsansa.com">info@bawsalat-alinsansa.com</a>.</p>
+<p>يمكنك التعرّف على مسيرته المهنية عبر <a href="https://www.linkedin.com/in/khaled-alghamdi-46329a1b1" target="_blank" rel="noopener">LinkedIn</a>، أو متابعته على <a href="https://x.com/khalidghamdi_sa" target="_blank" rel="noopener">X</a> و<a href="https://www.instagram.com/khalidghamdi_sa" target="_blank" rel="noopener">Instagram</a>، أو التواصل المباشر عبر البريد <a href="mailto:info@bawsalat-alinsansa.com">info@bawsalat-alinsansa.com</a>.</p>
 ''',
 faqs=[
 ('من هو مؤسس بوصلة الإنسان؟','خالد الغامدي، مستشار مقاييس سلوكية ومهنية وكوتش قيادي ومهني، متخصص في التقييم السلوكي والتطوير المهني والقيادي.'),
